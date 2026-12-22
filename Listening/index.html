@@ -134,9 +134,9 @@ textarea { display: block; width: 100%; min-height: 200px; margin-top: 12px; bor
 footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 
 /* Themen A–Z: a list on the left on wide screens, a fold-out box above the page on phones. */
-.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; }
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 266px minmax(0, 1fr); gap: 16px; }
 .shell .wrap { margin: 0; width: 100%; }
-.toc-side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding-block: 28px 24px; }
+.toc-side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 0 24px 16px; }
 .toc summary { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; list-style: none; cursor: pointer; padding: 8px 0; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc summary::after { content: " ▾"; color: var(--muted); }
@@ -152,7 +152,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 @media (min-width: 1000px) { .toc summary { pointer-events: none; } .toc summary::after, .toc[open] summary::after { content: ""; } }
 @media (max-width: 999px) {
   .shell { display: block; }
-  .toc-side { position: static; max-height: none; overflow: visible; padding: 12px 0 0; }
+  .toc-side { position: static; max-height: none; overflow: visible; max-width: 952px; margin: 0 auto; padding: 12px 16px 0; }
   .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
   .toc ol { max-height: 60vh; overflow-y: auto; padding-bottom: 8px; }
 }
@@ -182,7 +182,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 <aside class="toc-side"><details class="toc" id="toc"><summary>Themen A–Z</summary><ol id="toc-list"></ol></details></aside>
 <div class="wrap">
   <main id="app"></main>
-  <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimmen macht ein Computer. Deine Ergebnisse bleiben auf diesem Gerät.</footer>
+  <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimmen macht ein Computer. Deine Ergebnisse bleiben auf diesem Gerät. <a href="sources.html">Quellen</a></footer>
 </div>
 </div>
 
