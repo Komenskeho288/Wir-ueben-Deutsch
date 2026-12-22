@@ -2,7 +2,7 @@
 
 A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Nothing students do is sent anywhere.
 
-- `index.html` – the start page
+- `index.html` – the start page: a puzzle with five parts that changes places on every visit. To open a part that says "kommt bald", add its `href` in this file. Spiele is only in the bar at the top
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
 - `eu-logo-cs.jpg` – the EU logo in that note
 - `Vocabulary` – the Wortschatz part
