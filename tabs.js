@@ -30,7 +30,7 @@
     const fund = document.createElement("aside");
     fund.className = "de-fund";
     fund.setAttribute("aria-label", "Erasmus+");
-    fund.innerHTML = `<div><img src="${root}eu-logo-en.jpg" alt="Co-funded by the European Union" width="640" height="143"><p>Diese Seite ist Teil des Erasmus+-Projekts <b lang="en">Gateway to the World: Developing Language &amp; Digital Skills for Teachers</b>.</p></div>`;
+    fund.innerHTML = `<div><img src="${root}eu-logo-en.jpg" alt="Co-funded by the European Union" width="640" height="143"><p lang="cs">Tato stránka je součástí projektu Erasmus+ <b lang="en">Gateway to the World: Developing Language &amp; Digital Skills for Teachers</b>.</p></div>`;
     document.body.append(fund);
   });
 })();
