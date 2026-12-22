@@ -5,6 +5,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `index.html` – the start page
 - `tabs.js` – the bar at the top of every page
 - `Vocabulary` – the Wortschatz part
+- `Listening` – the Hören part
 
 ## Wortschatz: the exercises
 Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
@@ -46,6 +47,13 @@ A word with no line is left out when that language is chosen, so add new words t
 The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
 
 The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
+
+## Hören: the texts
+Each text has five steps: listen, quiz, finish the sentence, dictation, and the text itself. The text stays closed until the dictation has been checked once. Best scores are saved on the student's device only.
+
+All texts, questions and dictations are in `Listening/lessons.js`. The top of that file explains every line. The recordings are in `Listening/audio`: `w` is the female voice, `m` the male one. If you change a text, its recording no longer fits, so the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
+
+How typed answers are checked: `ä`, `ö`, `ü` and `ß` count, and `ae`, `oe`, `ue` and `ss` are accepted. A missing capital letter is "Fast richtig!" in single answers and yellow in the dictation, and the student keeps the point. Points and commas do not count.
 
 ## Publishing (once)
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/
