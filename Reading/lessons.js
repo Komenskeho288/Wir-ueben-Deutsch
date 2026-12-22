@@ -16,6 +16,7 @@ const LESSONS = [
 {
   id: "essen",
   level: "A0",
+  speaker: "m",
   title: "Essen und Trinken",
   headline: "Magst du Suppe?",
   pic: "🍕",
@@ -212,6 +213,7 @@ Wer ist das? Das ist mein Hund Bello. Er ist groß!`,
 {
   id: "schultasche",
   level: "A0",
+  speaker: "m",
   title: "Meine Schultasche",
   headline: "Wo ist mein Heft?",
   pic: "🎒",
@@ -248,6 +250,7 @@ Mein Hund ist da. Oh nein! Rex, wo ist mein Heft?`,
 {
   id: "tage",
   level: "A0",
+  speaker: "m",
   title: "Tage und Monate",
   headline: "Mein Geburtstag",
   pic: "🎂",
@@ -359,6 +362,7 @@ Wir sind Freunde. Wir lernen Deutsch und Englisch. Und du? Woher kommst du?`,
 {
   id: "zahlen",
   level: "A0",
+  speaker: "m",
   title: "Zahlen und Alter",
   headline: "Wie alt ist Rudi?",
   pic: "🔢",
@@ -484,6 +488,7 @@ Und ich? Ich möchte Köchin werden. Dann gibt es zu Hause nicht immer Spaghetti
 {
   id: "freizeit",
   level: "A1",
+  speaker: "m",
   title: "Freizeit und Freunde",
   headline: "Kommst du mit?",
   pic: "🎬",
@@ -531,6 +536,7 @@ Dann hat Hanna einen Vorschlag. „Heute ist Freitag. Was macht ihr heute?“
 {
   id: "gesund",
   level: "A1",
+  speaker: "m",
   title: "Gesund und fit",
   headline: "Ist Ben krank?",
   pic: "🤒",
@@ -623,6 +629,7 @@ Deine Leni`,
 {
   id: "kleidung",
   level: "A1",
+  speaker: "m",
   title: "Kleidung und Wetter",
   headline: "Im T-Shirt in den Schnee",
   pic: "🧦",
@@ -953,6 +960,7 @@ Die vier Freunde gingen ins Haus und aßen sich satt. Die Betten waren warm, und
 {
   id: "taschengeld",
   level: "A2",
+  speaker: "m",
   title: "Einkaufen und Taschengeld",
   headline: "Finn spart",
   pic: "🐷",
@@ -1053,6 +1061,7 @@ Luis aus Österreich: Ich mag Ostern. Am Samstag haben wir Eier bunt gemalt. Am 
 {
   id: "filme",
   level: "A2",
+  speaker: "m",
   title: "Filme, Serien und Musik",
   headline: "Der Filmabend",
   pic: "🍿",
@@ -1213,6 +1222,7 @@ Jetzt weiß Klara: Der Beruf ist anstrengend. Man muss lange studieren und manch
 {
   id: "umwelt",
   level: "A2",
+  speaker: "m",
   title: "Müll und Umwelt",
   headline: "Welche Tonne ist richtig?",
   pic: "♻️",
@@ -1267,6 +1277,7 @@ Am letzten Tag hat Timo zehn Flaschen in den Supermarkt gebracht. Für das Geld 
 {
   id: "stadtland",
   level: "A2",
+  speaker: "m",
   title: "Stadt oder Land?",
   headline: "Der große Tausch",
   pic: "🏙️",
