@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesen · Wir üben Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f6fb; --surface: #ffffff; --ink: #15203a; --muted: #56627c; --line: #dbe2ee;
+  --accent: #2346c4; --accent-soft: #e4eafc;
+  --good: #1d7f47; --good-soft: #def3e6; --bad: #b8332b; --bad-soft: #fbe3e1;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1321; --surface: #171f33; --ink: #e7ecf6; --muted: #9ba7c0; --line: #2a3552;
+    --accent: #93abff; --accent-soft: #1f2b4f;
+    --good: #5fd08e; --good-soft: #143524; --bad: #ff867c; --bad-soft: #3d1a18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1321; --surface: #171f33; --ink: #e7ecf6; --muted: #9ba7c0; --line: #2a3552;
+  --accent: #93abff; --accent-soft: #1f2b4f;
+  --good: #5fd08e; --good-soft: #143524; --bad: #ff867c; --bad-soft: #3d1a18;
+  color-scheme: dark;
+}
+:root { --word: #ffe58a; --word-ink: #15203a; --sentence: #fff6d1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --word: #8a6d00; --word-ink: #fff; --sentence: #2e2a14; } }
+:root[data-theme="dark"] { --word: #8a6d00; --word-ink: #fff; --sentence: #2e2a14; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 952px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.site-head { background: #ff8c1a; color: #14213d; }
+.site-head .wrap { padding-block: 24px 28px; }
+.brand { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+.tagline { margin: 6px 0 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.level { font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; background: var(--accent-soft); color: var(--accent); padding: 2px 10px; border-radius: 6px; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); color: var(--muted); padding: 1px 9px; border-radius: 999px; }
+.warn { background: var(--bad-soft); color: var(--bad); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin: 0; }
+footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+
+/* List of texts */
+.lvl-title { font-size: 1.5rem; margin: 28px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.card { display: grid; gap: 8px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: inherit; }
+.card:hover { border-color: var(--accent); }
+.card .pic { font-size: 3.2rem; line-height: 1.1; }
+.card h3 { font-size: 1.35rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.card .best { color: var(--good); font-weight: 500; font-size: 0.85rem; }
+
+/* One text */
+.back { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+.lesson-head { display: grid; gap: 8px; margin-bottom: 18px; }
+.lesson-head h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
+.steps, .tasks { display: grid; gap: 18px; min-width: 0; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.step-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.step-title span { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+.step-title h3 { font-size: 1.35rem; }
+.hint { color: var(--muted); margin: 0 0 14px; }
+.score { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin: 12px 0 0; min-height: 1.4em; }
+.player { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.player label { display: inline-flex; align-items: center; gap: 8px; }
+.player input { width: 20px; height: 20px; accent-color: var(--accent); }
+.reading { font-size: 1.15rem; line-height: 1.9; max-width: 65ch; margin-top: 14px; }
+.reading p { margin: 0 0 1em; }
+.reading.on .s { cursor: pointer; border-radius: 4px; }
+.reading.on .s:hover { background: var(--accent-soft); }
+.reading.on .s.now { background: var(--sentence); }
+.reading.on .w.now { background: var(--word); color: var(--word-ink); box-shadow: 0 0 0 2px var(--word); border-radius: 3px; }
+
+/* Questions */
+.q { margin: 0 0 20px; border: 0; padding: 0; min-width: 0; }
+.q legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+.opts { display: grid; gap: 8px; }
+.opts.pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 14px; }
+.opts.pics .opt { text-align: center; padding: 10px 6px; }
+.opt .pic { display: block; font-size: 2.8rem; line-height: 1.2; }
+.opt.wrong .pic { display: inline-block; width: 100%; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { opacity: 0.55; }
+.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 500; opacity: 1; }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; opacity: 1; }
+
+/* Matching */
+.match { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; }
+.match > div { display: grid; gap: 8px; align-content: start; }
+.mw, .md { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 9px 12px; min-height: 46px; overflow-wrap: anywhere; }
+.mw { font-weight: 600; }
+.mw.sel { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.mw.used { opacity: 0.5; }
+.md b { display: block; color: var(--accent); }
+.md b:empty { display: none; }
+.md.right, .mw.right { background: var(--good-soft); border-color: var(--good); color: var(--good); opacity: 1; }
+.md.right b { color: inherit; }
+.md.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.md.wrong b { color: var(--bad); text-decoration: line-through; }
+.lang { margin-bottom: 12px; font-size: 0.9rem; }
+.lang select { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 8px; }
+
+/* Gaps and writing */
+.letters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.letters button { min-width: 40px; height: 42px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; font-size: 1.05rem; }
+.gaps { margin: 0; padding-left: 1.6em; display: grid; gap: 12px; line-height: 2.1; font-size: 1.05rem; }
+.gap { border: 0; border-bottom: 2px solid var(--accent); background: var(--accent-soft); border-radius: 4px 4px 0 0; padding: 2px 6px; font-size: 1rem; width: 8em; }
+.gap.long { width: 11em; }
+.gap.ok { border-color: var(--good); background: var(--good-soft); color: var(--good); opacity: 1; }
+.gap.no { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.clue { color: var(--muted); font-size: 0.9rem; margin-left: 4px; }
+.fix { color: var(--good); font-weight: 600; font-size: 0.95rem; margin-left: 6px; }
+.task { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; font-weight: 500; }
+.starters { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); }
+textarea { width: 100%; min-height: 180px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 12px 14px; font-size: 1.05rem; line-height: 1.7; resize: vertical; }
+.after { margin-top: 12px; }
+
+/* The text while doing the tasks: a button on phones, side by side on wide screens */
+.show-text { position: fixed; right: 16px; bottom: 16px; z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.docked-text { position: fixed; inset: 0 0 auto 0; height: 40vh; z-index: 30; overflow-y: auto; background: var(--surface); border-bottom: 3px solid var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.2); padding: 0 16px 12px; }
+.docked-text .bar { position: sticky; top: 0; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; }
+.docked-text .reading { font-size: 1.05rem; line-height: 1.7; margin-top: 4px; }
+body.docked { padding-top: 40vh; }
+@media (min-width: 1000px) {
+  body.in-text .wrap { max-width: 1280px; }
+  .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .step.text { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  .show-text, .docked-text { display: none !important; }
+  body.docked { padding-top: 0; }
+}
+</style>
+<script src="../tabs.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <h1 class="brand">Lesen</h1>
+  <p class="tagline">Hier liest du kurze Texte auf Deutsch.</p>
+</div></header>
+<div class="wrap">
+  <main id="app"></main>
+  <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimme kommt von deinem Gerät. Deine Ergebnisse bleiben auf diesem Gerät.</footer>
+</div>
+
+<!-- The texts live in lessons.js. Edit that file to add or change texts. -->
+<script src="../Vocabulary/words.js"></script>
+<script src="lessons.js"></script>
+<script>
+/* You don't need to change anything in this file. Texts are in lessons.js, word translations in the Vocabulary folder. */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+};
+const app = $("#app");
+
+/* ---------- Saved on this device ----------
+   All German and English sites share one address, so every name starts with "de-". */
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+/* Drafts stay only in this browser tab, because pupils share devices. */
+const draft = { get(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } },
+                set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+const settings = Object.assign({ level: "", readalong: true, slow: true, grammar: false, lang: "" }, store.get("de-reading-settings", {}));
+const save = () => store.set("de-reading-settings", settings);
+function saveBest(id, part, ok, total) {
+  const all = store.get("de-reading-best", {}), mine = all[id] = all[id] || {};
+  if (!mine[part] || ok / total > mine[part][0] / mine[part][1]) { mine[part] = [ok, total]; store.set("de-reading-best", all); }
+}
+const PARTS = [["quiz", "Fragen"], ["words", "Wörter"], ["gaps", "Lücken"]];
+const PRAISE = ["Super!", "Toll!", "Klasse!", "Sehr gut!", "Perfekt!", "Wunderbar!"];
+const result = (ok, total) => `${ok} von ${total} richtig.` + (ok === total ? " " + PRAISE[Math.floor(Math.random() * PRAISE.length)] : "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Texts: topics A to Z in each level, numbered ---------- */
+const LEVELS = ["A0", "A1", "A2"].map(name => ({ name, texts: LESSONS.filter(l => l.level === name).sort((a, b) => a.title.localeCompare(b.title, "de")) })).filter(l => l.texts.length);
+LEVELS.forEach(l => l.texts.forEach((t, i) => { t.no = i + 1; }));
+
+/* Words are split at spaces. A sentence ends with . ! ? or … when the next word starts with a capital letter, a number or a quote mark. */
+function parseText(text) {
+  const words = []; let s = 0;
+  text.trim().split(/\n\s*\n/).forEach((para, p) => {
+    const ws = para.trim().split(/\s+/);
+    ws.forEach((w, i) => {
+      words.push({ w, p, s });
+      const ends = /[.!?…][“”"»«)]*$/.test(w) && !/^\d+\.$/.test(w);
+      if (i === ws.length - 1 || (ends && /^[„“"»«(]*[A-ZÄÖÜ0-9]/.test(ws[i + 1]))) s++;
+    });
+  });
+  return { words, sentences: s };
+}
+function textHtml(words) {
+  let html = "", p = -1, s = -1;
+  words.forEach((x, i) => {
+    if (x.s !== s && s >= 0) html += "</span>";
+    if (x.p !== p) { html += (p >= 0 ? "</p>" : "") + "<p>"; p = x.p; } else html += " ";
+    if (x.s !== s) { html += `<span class="s" data-s="${x.s}">`; s = x.s; }
+    html += `<span class="w" data-w="${i}">${esc(x.w)}</span>`;
+  });
+  return html + "</span></p>";
+}
+
+/* ---------- Device voice ---------- */
+const synth = window.speechSynthesis;
+let voices = [], anyVoices = false;
+const noVoice = () => !synth || (anyVoices && !voices.length);
+function loadVoices() {
+  const all = synth ? synth.getVoices() : [];
+  anyVoices = all.length > 0;
+  voices = all.filter(v => /^de([-_]|$)/i.test(v.lang));
+  if ($("#novoice")) { $("#novoice").hidden = !noVoice(); $("#player").hidden = noVoice(); }
+}
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function pickVoice() {
+  const de = v => /^de[-_]DE/i.test(v.lang);
+  return voices.find(v => de(v) && /natural|google|online/i.test(v.name)) || voices.find(de) || voices[0] || null;
+}
+/* Speed and the pause after each sentence: beginners get more time. */
+const PACE = { A0: { rate: 0.7, pause: 850 }, A1: { rate: 0.8, pause: 600 }, A2: { rate: 0.9, pause: 350 } };
+let stopVoice = () => {};
+
+/* ---------- Word translations (from the Vocabulary tab) ---------- */
+const LANGS = [["cs", "Čeština"], ["en", "English"], ["sk", "Slovenčina"], ["pl", "Polski"], ["hr", "Hrvatski"], ["lt", "Lietuvių"], ["uk", "Українська"]];
+if (!LANGS.some(l => l[0] === settings.lang)) settings.lang = store.get("de-vocab-settings", {}).lang || "cs";
+const wordMap = lines => {
+  const m = {};
+  lines.split("\n").forEach(line => { const i = line.indexOf("="); if (i > 0 && !line.trim().startsWith("#")) m[line.slice(0, i).split(",")[0].replace("(Pl.)", "").trim()] ||= line.slice(i + 1).trim(); });
+  return m;
+};
+const TR = { cs: wordMap(WORDLISTS.map(l => l.words).join("\n")) };
+function loadLang(code, then) {
+  const have = () => { const t = window.TRANSLATIONS && window.TRANSLATIONS[code]; if (t) TR[code] = TR[code] || wordMap(t.words); return TR[code]; };
+  if (have()) return then(code);
+  const sc = document.createElement("script");
+  sc.src = `../Vocabulary/lang/${code}.js`;
+  sc.onload = () => then(have() ? code : "cs");
+  sc.onerror = () => then("cs");
+  document.head.appendChild(sc);
+}
+
+/* ---------- Checking typed answers ----------
+   "right"  the same word
+   "note"   right, but ae/oe/ue/ss instead of ä/ö/ü/ß, or a capital letter is wrong: it counts, and the page shows the correct spelling
+   ä, ö, ü and ß are never ignored: schon and schön are different words. */
+const clean = s => s.normalize("NFC").replace(/[.!?,;:]/g, " ").replace(/\s+/g, " ").trim();
+const spellOut = s => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+function check(typed, answers) {
+  const t = clean(typed);
+  if (answers.includes(t)) return "right";
+  return answers.some(a => spellOut(a).toLowerCase() === spellOut(t).toLowerCase()) ? "note" : "";
+}
+function parseGap(line) {
+  const m = line.match(/^(.*?)\[(.+?)\]\((.*?)\)(.*)$/);
+  return { before: m[1], answers: m[2].split("/").map(s => s.trim()), clue: m[3], after: m[4] };
+}
+
+/* ---------- List of texts ---------- */
+function showList() {
+  stopVoice();
+  document.body.classList.remove("in-text", "docked");
+  document.onkeydown = null;
+  const best = store.get("de-reading-best", {});
+  const shown = LEVELS.filter(l => !settings.level || l.name === settings.level);
+  app.innerHTML = `
+    <div class="row" role="group" aria-label="Stufe">
+      <button class="chip" data-level="" aria-pressed="${!settings.level}">Alle</button>
+      ${LEVELS.map(l => `<button class="chip" data-level="${l.name}" aria-pressed="${settings.level === l.name}">${l.name}</button>`).join("")}
+      <button class="chip" id="grammar" aria-pressed="${settings.grammar}">Grammatik zeigen</button>
+    </div>
+    ${(shown.length ? shown : LEVELS).map(l => `<h2 class="lvl-title">${l.name}</h2><div class="grid">${l.texts.map(t => {
+      const b = PARTS.filter(([k]) => best[t.id] && best[t.id][k]).map(([k, n]) => `${n} ${best[t.id][k].join("/")}`).join(" · ");
+      return `<a class="card" href="#${t.id}"><span class="pic" aria-hidden="true">${t.pic}</span><h3>${t.no}. ${esc(t.title)}</h3><p>${esc(t.intro)}</p>
+        ${settings.grammar ? `<span class="row">${t.grammar.map(g => `<span class="tag">${esc(g)}</span>`).join("")}</span>` : ""}
+        ${b ? `<span class="best">${b}</span>` : ""}</a>`;
+    }).join("")}</div>`).join("")}`;
+  $$("[data-level]").forEach(b => b.onclick = () => { settings.level = b.dataset.level; save(); showList(); });
+  $("#grammar").onclick = () => { settings.grammar = !settings.grammar; save(); showList(); };
+}
+
+/* ---------- One text ---------- */
+function showText(L) {
+  stopVoice();
+  document.body.classList.add("in-text");
+  document.body.classList.remove("docked");
+  const T = parseText(L.text), gaps = L.gaps.map(parseGap);
+  const usesTranslation = L.words.some(w => typeof w === "string");
+  const head = (n, title, hint) => `<div class="step-title"><span>${n}</span><h3>${title}</h3></div><p class="hint">${hint}</p>`;
+  const letters = `<div class="letters" role="group" aria-label="Buchstaben">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => `<button type="button" tabindex="-1">${c}</button>`).join("")}</div>`;
+  /* The right answer is never in the same place three times in a row. */
+  const places = [];
+  const questions = L.questions.map(q => {
+    const right = q.options.find(o => o.startsWith("*")).slice(1), n = q.options.length;
+    let at; do { at = Math.floor(Math.random() * n); } while (places.length > 1 && places.slice(-2).every(x => x === at));
+    places.push(at);
+    const options = shuffle(q.options.filter(o => !o.startsWith("*")));
+    options.splice(at, 0, right);
+    return { q: q.q, right, options };
+  });
+  const option = o => {
+    const m = o.match(/^(\p{Extended_Pictographic}\S*)\s+(.+)$/u);
+    return m ? `<span class="pic" aria-hidden="true">${m[1]}</span>${esc(m[2])}` : esc(o);
+  };
+  app.innerHTML = `
+    <button class="back" id="back">← Alle Texte</button>
+    <div class="lesson-head">
+      <div class="row small"><span class="level">${L.level}</span><span class="muted">${L.no}. ${esc(L.title)} · ${T.words.length} Wörter</span></div>
+      <h2>${esc(L.headline)}</h2>
+      ${settings.grammar ? `<div class="row">${L.grammar.map(g => `<span class="tag">${esc(g)}</span>`).join("")}</div>` : ""}
+    </div>
+    <div class="steps">
+      <section class="step text" id="text">
+        ${head(1, "Text", "Lies den Text.")}
+        <p class="warn" id="novoice" ${noVoice() ? "" : "hidden"}>Dein Gerät hat keine deutsche Stimme. Du kannst den Text lesen, aber nicht hören.</p>
+        <div class="player" id="player" ${noVoice() ? "hidden" : ""}>
+          <label><input type="checkbox" id="ra" ${settings.readalong ? "checked" : ""}> Mitlesen</label>
+          <span class="row" id="ra-buttons">
+            <button class="btn primary" id="play"></button>
+            <button class="btn" id="again">Von Anfang an</button>
+            <label><input type="checkbox" id="slow" ${settings.slow ? "checked" : ""}> Langsam</label>
+          </span>
+        </div>
+        <div class="reading" id="reading">${textHtml(T.words)}</div>
+      </section>
+      <div class="tasks">
+        <section class="step" id="quiz">
+          ${head(2, "Fragen", "Wähle die richtige Antwort.")}
+          ${questions.map((q, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(q.q)}</legend>
+            <div class="opts${/^\p{Extended_Pictographic}/u.test(q.right) ? " pics" : ""}">${q.options.map(o => `<button class="opt">${option(o)}</button>`).join("")}</div></fieldset>`).join("")}
+          <p class="score" aria-live="polite"></p>
+        </section>
+        <section class="step" id="words">
+          ${head(3, "Wörter", "Was passt zusammen? Wähle ein Wort. Dann wähle die Bedeutung.")}
+          ${usesTranslation ? `<label class="row lang">Sprache <select id="lang">${LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join("")}</select></label>` : ""}
+          <div id="match"></div>
+        </section>
+        <section class="step" id="gaps">
+          ${head(4, "Lücken", "Schreib das Wort in der richtigen Form.")}
+          ${letters}
+          <ol class="gaps">${gaps.map((g, i) => `<li>${esc(g.before)}<input class="gap${g.answers[0].length > 9 ? " long" : ""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ${i + 1}, ${esc(g.clue)}"><span class="clue">(${esc(g.clue)})</span>${esc(g.after)}<span class="fix"></span></li>`).join("")}</ol>
+          <div class="row after"><button class="btn primary" id="g-check">Prüfen</button><button class="btn" id="g-show" hidden>Lösung zeigen</button></div>
+          <p class="score" aria-live="polite"></p>
+        </section>
+        <section class="step" id="write">
+          ${head(5, "Schreiben", "Du musst das nicht machen. Es ist eine Extra-Aufgabe.")}
+          <p class="task">${esc(L.writing)}</p>
+          ${L.starters ? `<ul class="starters" aria-label="Hilfe">${L.starters.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+          ${letters}
+          <textarea aria-label="Dein Text" placeholder="Schreib hier …" spellcheck="false" autocorrect="off" autocomplete="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+          <div class="row after"><button class="btn" id="copy">Text kopieren</button><span class="small muted" id="count"></span><span class="small" id="w-msg" aria-live="polite"></span></div>
+        </section>
+      </div>
+    </div>
+    <button class="btn primary show-text" id="show" hidden>Text zeigen</button>
+    <div class="docked-text" id="dock" role="region" aria-label="Text" hidden>
+      <div class="bar"><b>${esc(L.headline)}</b><button class="btn" id="hide">Text schließen</button></div>
+      <div class="reading">${textHtml(T.words)}</div>
+    </div>`;
+  $("#back").onclick = () => { location.hash = ""; };
+
+  /* The text on phones */
+  let textVisible = true;
+  const button = () => { $("#show").hidden = textVisible || !$("#dock").hidden; };
+  const dock = on => { $("#dock").hidden = !on; document.body.classList.toggle("docked", on); button(); };
+  $("#show").onclick = () => { dock(true); $("#hide").focus({ preventScroll: true }); };
+  $("#hide").onclick = () => dock(false);
+  document.onkeydown = e => { if (e.key === "Escape") dock(false); };
+  const seen = new IntersectionObserver(es => { if (!$("#text")) return seen.disconnect(); textVisible = es[es.length - 1].isIntersecting; button(); });
+  seen.observe($("#text"));
+
+  wireVoice(L, T);
+  wireQuiz(L, questions);
+  if (usesTranslation) {
+    const draw = code => loadLang(code, got => { if ($("#lang")) { $("#lang").value = settings.lang = got; save(); wireWords(L, got); } });
+    $("#lang").onchange = e => draw(e.target.value);
+    draw(settings.lang);
+  } else wireWords(L);
+  wireGaps(L, gaps);
+  wireWriting(L);
+  $$(".letters").forEach(box => {
+    const fields = $$("input.gap, textarea", box.parentElement);
+    let last = fields[0];
+    fields.forEach(f => f.addEventListener("focus", () => { last = f; }));
+    $$("button", box).forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { if (last.disabled) last = fields.find(f => !f.disabled) || last; last.focus(); last.setRangeText(b.textContent, last.selectionStart, last.selectionEnd, "end"); last.dispatchEvent(new Event("input")); }; });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 1. Listen and read along: sentence by sentence, with a pause after each ---------- */
+function wireVoice(L, T) {
+  const reading = $("#reading"), sentences = $$(".s", reading), wordEls = $$(".w", reading);
+  let at = 0, on = false, timer = 0, run = 0;
+  const mark = (s, w) => {
+    $$(".now", reading).forEach(x => x.classList.remove("now"));
+    if (s == null) return;
+    sentences[s].classList.add("now");
+    if (w != null) wordEls[w].classList.add("now");
+  };
+  const draw = () => { $("#play").innerHTML = on ? ICON.pause + "Pause" : ICON.play + "Hören"; };
+  const stop = () => { run++; on = false; clearTimeout(timer); if (synth) synth.cancel(); if (reading.isConnected) { draw(); mark(); } };
+  stopVoice = stop;
+  function say(s, my) {
+    if (my !== run) return;
+    if (s >= T.sentences) { stop(); at = 0; return; }
+    at = s;
+    const mine = T.words.map((x, i) => ({ i, w: x.w, s: x.s })).filter(x => x.s === s);
+    let pos = 0; mine.forEach(x => { x.pos = pos; pos += x.w.length + 1; });
+    const u = new SpeechSynthesisUtterance(mine.map(x => x.w).join(" ")), v = pickVoice(), pace = PACE[L.level];
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "de-DE";
+    u.rate = settings.slow ? pace.rate : pace.rate + 0.2;
+    mark(s);
+    sentences[s].scrollIntoView({ block: "nearest" });
+    u.onboundary = e => { if (my === run && e.name !== "sentence") mark(s, mine.filter(x => x.pos <= e.charIndex).pop().i); };
+    u.onend = () => { if (my === run) timer = setTimeout(() => say(s + 1, my), settings.slow ? pace.pause : pace.pause / 2); };
+    u.onerror = () => { if (my === run) stop(); };
+    synth.speak(u);
+  }
+  const start = s => { stop(); on = true; draw(); const my = run; timer = setTimeout(() => say(s, my), 60); };
+  $("#play").onclick = () => on ? stop() : start(at);
+  $("#again").onclick = () => start(0);
+  sentences.forEach(el => el.onclick = () => { if (settings.readalong && !noVoice()) start(+el.dataset.s); });
+  $("#slow").onchange = e => { settings.slow = e.target.checked; save(); if (on) start(at); };
+  const mode = () => { $("#ra-buttons").hidden = !settings.readalong; reading.classList.toggle("on", settings.readalong && !noVoice()); };
+  $("#ra").onchange = e => { settings.readalong = e.target.checked; save(); stop(); mode(); };
+  draw(); mode();
+}
+
+/* ---------- 2. Questions: only the first try counts ---------- */
+function wireQuiz(L, questions) {
+  const first = {};
+  $$("#quiz .q").forEach((box, i) => $$(".opt", box).forEach((b, k) => b.onclick = () => {
+    const ok = questions[i].options[k] === questions[i].right;
+    if (!(i in first)) first[i] = ok;
+    b.classList.add(ok ? "right" : "wrong"); b.disabled = true;
+    if (ok) $$(".opt", box).forEach(x => { x.disabled = true; });
+    if ($$("#quiz .opt.right").length === questions.length) {
+      const n = Object.values(first).filter(Boolean).length;
+      $("#quiz .score").textContent = result(n, questions.length);
+      saveBest(L.id, "quiz", n, questions.length);
+    }
+  }));
+}
+
+/* ---------- 3. Words ---------- */
+function wireWords(L, lang) {
+  const list = L.words.map(w => typeof w === "string" ? [w, TR[lang][w]] : w).filter(w => w[1]);
+  const order = shuffle(list.map((_, i) => i)), pairs = {};
+  let sel = -1, first = true;
+  $("#match").innerHTML = `<div class="match"><div>${list.map((w, i) => `<button class="mw" data-i="${i}">${esc(w[0])}</button>`).join("")}</div>
+    <div>${order.map(i => `<button class="md" data-i="${i}"><b></b><span lang="${lang || "de"}">${esc(list[i][1])}</span></button>`).join("")}</div></div>
+    <div class="row after"><button class="btn primary" id="m-check">Prüfen</button></div><p class="score" aria-live="polite"></p>`;
+  const ws = $$(".mw"), ds = $$(".md"), score = $("#match .score");
+  const draw = () => {
+    const used = Object.values(pairs);
+    ws.forEach((b, i) => { b.classList.toggle("sel", i === sel); b.classList.toggle("used", used.includes(i)); b.setAttribute("aria-pressed", i === sel); });
+    ds.forEach(b => { const w = pairs[b.dataset.i]; $("b", b).textContent = w == null ? "" : list[w][0]; });
+  };
+  ws.forEach((b, i) => b.onclick = () => { sel = sel === i ? -1 : i; draw(); });
+  ds.forEach(b => b.onclick = () => {
+    const d = b.dataset.i;
+    b.classList.remove("wrong");
+    if (sel < 0) delete pairs[d];
+    else { Object.keys(pairs).forEach(k => { if (pairs[k] === sel) { delete pairs[k]; ds.find(x => x.dataset.i === k).classList.remove("wrong"); } }); pairs[d] = sel; sel = -1; }
+    draw();
+  });
+  $("#m-check").onclick = () => {
+    if (Object.keys(pairs).length < list.length) { score.textContent = "Es fehlen noch Wörter."; return; }
+    let ok = 0;
+    ds.forEach(b => { const d = +b.dataset.i, right = pairs[d] === d; if (right) { ok++; b.disabled = ws[d].disabled = true; ws[d].classList.add("right"); } b.classList.add(right ? "right" : "wrong"); });
+    if (first) { first = false; saveBest(L.id, "words", ok, list.length); }
+    score.textContent = result(ok, list.length) + (ok < list.length ? " Versuch es noch einmal." : "");
+  };
+}
+
+/* ---------- 4. Gaps ---------- */
+function wireGaps(L, gaps) {
+  const inputs = $$("#gaps .gap"), fixes = $$("#gaps .fix"), score = $("#gaps .score");
+  let first = true;
+  $("#g-check").onclick = () => {
+    if (inputs.every(x => !x.value.trim())) { score.textContent = "Schreib zuerst die Wörter."; return; }
+    inputs.forEach((x, i) => {
+      if (x.disabled || !x.value.trim()) return;
+      const r = check(x.value, gaps[i].answers);
+      x.classList.toggle("ok", !!r); x.classList.toggle("no", !r);
+      if (r) { x.disabled = true; fixes[i].textContent = r === "note" ? "Richtig! Man schreibt: " + gaps[i].answers[0] : ""; }
+    });
+    const ok = inputs.filter(x => x.disabled).length;
+    if (first) { first = false; saveBest(L.id, "gaps", ok, gaps.length); }
+    $("#g-show").hidden = ok === gaps.length;
+    score.textContent = result(ok, gaps.length) + (ok < gaps.length ? " Versuch es noch einmal." : "");
+  };
+  $("#g-show").onclick = () => { inputs.forEach((x, i) => { if (!x.disabled) fixes[i].textContent = "→ " + gaps[i].answers[0]; }); $("#g-show").hidden = true; };
+  inputs.forEach((x, i) => {
+    x.oninput = () => x.classList.remove("no");
+    x.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); inputs[i + 1] ? inputs[i + 1].focus() : $("#g-check").click(); } };
+  });
+}
+
+/* ---------- 5. Writing: no pasting, no spellcheck, the draft stays in this browser tab ---------- */
+function wireWriting(L) {
+  const ta = $("textarea"), msg = $("#w-msg"), key = "de-reading-draft-" + L.id;
+  ta.value = draft.get(key);
+  const count = () => { const n = (ta.value.match(/[\p{L}\p{N}'’-]+/gu) || []).length; $("#count").textContent = `${n} ${n === 1 ? "Wort" : "Wörter"}`; };
+  count();
+  ta.addEventListener("input", () => { count(); draft.set(key, ta.value); });
+  const no = e => { e.preventDefault(); msg.textContent = "Bitte selbst schreiben. Einfügen geht hier nicht."; };
+  ta.addEventListener("paste", no); ta.addEventListener("drop", no);
+  ta.addEventListener("beforeinput", e => { if (/^insertFrom(Paste|Drop)/.test(e.inputType)) no(e); });
+  $("#copy").onclick = async () => {
+    if (!ta.value.trim()) { msg.textContent = "Schreib zuerst deinen Text."; return; }
+    try { await navigator.clipboard.writeText(ta.value); msg.textContent = "Kopiert!"; }
+    catch (e) { ta.select(); msg.textContent = "Drück Strg + C."; }
+  };
+}
+
+/* ---------- Start ---------- */
+function route() {
+  const L = LESSONS.find(l => l.id === location.hash.slice(1));
+  L ? showText(L) : (showList(), window.scrollTo(0, 0));
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
