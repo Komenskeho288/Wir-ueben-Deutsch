@@ -16,6 +16,7 @@ h1 { font-size: clamp(2.4rem, 9vw, 4.5rem); font-weight: 800; letter-spacing: -0
 p { margin: 10px 0 0; }
 .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 32px; }
 .part { display: block; padding: 24px; border-radius: 14px; background: #16b85a; color: #14213d; text-decoration: none; }
+.part.listening { background: #1e88ff; color: #0b1530; }
 .part.reading { background: #ff8c1a; }
 .part.grammar { background: #7a35e8; color: #fff; }
 .part h2 { font-size: 1.8rem; }
@@ -30,6 +31,7 @@ p { margin: 10px 0 0; }
   <p>Hier übst du Deutsch auf Stufe A0, A1 und A2.</p>
   <div class="parts">
     <a class="part" href="Vocabulary/index.html"><h2>Wortschatz</h2><p>Wörter lesen, hören und schreiben</p></a>
+    <a class="part listening" href="Listening/index.html"><h2>Hören</h2><p>Kurze Texte hören, verstehen und schreiben</p></a>
     <a class="part reading" href="Reading/index.html"><h2>Lesen</h2><p>Kurze Texte lesen und verstehen</p></a>
     <a class="part grammar" href="Grammar/index.html"><h2>Grammatik</h2><p>Deutsche Sätze bauen</p></a>
   </div>
