@@ -1,10 +1,11 @@
 # Wir üben Deutsch – guide for teachers
 
-A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Nothing students do is sent anywhere.
+A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Students' work stays on their device, unless they send it to their teacher themselves (see `SEND-TO-TEACHER.md`).
 
 - `index.html` – the start page: a puzzle with five parts that changes places on every visit. To open a part that says "kommt bald", add its `href` in this file. Spiele is only in the bar at the top
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
 - `eu-logo-cs.jpg` – the EU logo in that note
+- `send.js`, `teachers.js`, `send-to-teacher` – the step "Senden", where students send their work to their teacher. It is switched on. It would be off if the list in `teachers.js` were empty. See `SEND-TO-TEACHER.md`
 - `Vocabulary` – the Wortschatz part
 - `Grammar` – the Grammatik part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
@@ -63,7 +64,7 @@ How typed answers are checked: `ä`, `ö`, `ü` and `ß` count, and `ae`, `oe`, 
 ## Sprechen: the topics
 Each topic has three parts: hear something and answer, describe a picture, and talk about a small topic. Students get time to think, then the recording starts by itself. They listen to themselves, try again if they like, and then see example answers. Nobody marks the answers, and no computer listens to them.
 
-Recordings stay on the student's device and are gone when the student leaves the topic. **Speichern** saves one as a file, for example to hand it in through Google Classroom. If the microphone is blocked, students can practise without recording.
+Recordings stay on the student's device and are gone when the student leaves the topic. Only the step "Senden" sends them to the teacher. **Speichern** saves one as a file, for example to hand it in through Google Classroom. If the microphone is blocked, students can practise without recording.
 
 All topics are in `Speaking/topics.js`. The top of that file explains every line and sets how long students think and talk. The pictures are in `Speaking/pictures` (drawn for the school's sites; small objects in some of them are Twemoji, CC BY 4.0), the voices in `Speaking/audio`. If you change a spoken text, the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
 

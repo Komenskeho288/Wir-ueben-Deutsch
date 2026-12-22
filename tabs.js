@@ -10,6 +10,9 @@
     { name: "Sprechen", folder: "Speaking" },
     { name: "Spiele", folder: "Playtime" }
   ];
+  /* A teacher's link, e.g. …/Wir-ueben-Deutsch/?teacher=NOV, remembers the teacher code on this device and locks it (see send.js). */
+  const code = new URLSearchParams(location.search).get("teacher");
+  if (code) try { localStorage.setItem("de-teacher", code.trim().toUpperCase()); localStorage.setItem("de-teacherLink", "1"); } catch (e) {}
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
   css.textContent = `
