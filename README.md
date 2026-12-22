@@ -9,6 +9,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `Grammar` – the Grammatik part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 - `Listening` – the Hören part
+- `Speaking` – the Sprechen part (the topics are in `Speaking/topics.js`)
 - `Playtime` – the Spiele part
 
 ## Wortschatz: the exercises
@@ -58,6 +59,13 @@ Each text has five steps: listen, quiz, finish the sentence, dictation, and the 
 All texts, questions and dictations are in `Listening/lessons.js`. The top of that file explains every line. The recordings are in `Listening/audio`: `w` is the female voice, `m` the male one. If you change a text, its recording no longer fits, so the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
 
 How typed answers are checked: `ä`, `ö`, `ü` and `ß` count, and `ae`, `oe`, `ue` and `ss` are accepted. A missing capital letter is "Fast richtig!" in single answers and yellow in the dictation, and the student keeps the point. Points and commas do not count.
+
+## Sprechen: the topics
+Each topic has three parts: hear something and answer, describe a picture, and talk about a small topic. Students get time to think, then the recording starts by itself. They listen to themselves, try again if they like, and then see example answers. Nobody marks the answers, and no computer listens to them.
+
+Recordings stay on the student's device and are gone when the student leaves the topic. **Speichern** saves one as a file, for example to hand it in through Google Classroom. If the microphone is blocked, students can practise without recording.
+
+All topics are in `Speaking/topics.js`. The top of that file explains every line and sets how long students think and talk. The pictures are in `Speaking/pictures`, the voices in `Speaking/audio`. If you change a spoken text, the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
 
 ## Grammatik: the two pages
 - **Baue den Satz** – a Czech sentence and empty boxes. Each box has four options. A wrong choice shows the right word, and there is no second try. Students choose the level, the grammar, the number of sentences and the time (or no time) at the start.
