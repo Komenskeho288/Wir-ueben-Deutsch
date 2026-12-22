@@ -65,7 +65,7 @@ Each topic has three parts: hear something and answer, describe a picture, and t
 
 Recordings stay on the student's device and are gone when the student leaves the topic. **Speichern** saves one as a file, for example to hand it in through Google Classroom. If the microphone is blocked, students can practise without recording.
 
-All topics are in `Speaking/topics.js`. The top of that file explains every line and sets how long students think and talk. The pictures are in `Speaking/pictures`, the voices in `Speaking/audio`. If you change a spoken text, the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
+All topics are in `Speaking/topics.js`. The top of that file explains every line and sets how long students think and talk. The pictures are in `Speaking/pictures` (drawn for the school's sites; small objects in some of them are Twemoji, CC BY 4.0), the voices in `Speaking/audio`. If you change a spoken text, the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
 
 ## Grammatik: the two pages
 - **Baue den Satz** – a Czech sentence and empty boxes. Each box has four options. A wrong choice shows the right word, and there is no second try. Students choose the level, the grammar, the number of sentences and the time (or no time) at the start.
