@@ -1,9 +1,11 @@
-/* The bar at the top of every page of Wir üben Deutsch.
+/* The bar at the top and the Erasmus+ note at the bottom of every page of Wir üben Deutsch.
+   A page gets both by loading this file: <script src="../tabs.js"></script>
    To add a part of the site when it is ready: add one line to TABS. */
 (function () {
   const TABS = [
     { name: "Wortschatz", folder: "Vocabulary" },
-    { name: "Hören", folder: "Listening" }
+    { name: "Hören", folder: "Listening" },
+    { name: "Lesen", folder: "Reading" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
@@ -13,7 +15,11 @@
     .de-bar a { color: #fff; text-decoration: none; padding: 8px 2px; border-bottom: 3px solid transparent; }
     .de-bar a:first-child { font-weight: 600; margin-right: 8px; }
     .de-bar a:hover, .de-bar a[aria-current] { border-bottom-color: #ffce00; }
-    .de-bar a:focus-visible { outline: 3px solid #ffce00; outline-offset: 2px; }`;
+    .de-bar a:focus-visible { outline: 3px solid #ffce00; outline-offset: 2px; }
+    .de-fund { background: #fff; color: #14213d; border-top: 1px solid #dbe2ee; font: 15px/1.5 "Lexend", "Segoe UI", system-ui, sans-serif; }
+    .de-fund div { max-width: 952px; margin: 0 auto; padding: 20px 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+    .de-fund img { display: block; width: 260px; max-width: 100%; height: auto; }
+    .de-fund p { margin: 0; flex: 1 1 300px; }`;
   document.head.appendChild(css);
   document.addEventListener("DOMContentLoaded", () => {
     const here = location.pathname.toLowerCase();
@@ -22,5 +28,10 @@
     bar.setAttribute("aria-label", "Wir üben Deutsch");
     bar.innerHTML = `<div><a href="${root}index.html">Wir üben Deutsch</a>${TABS.map(t => `<a href="${root}${t.folder}/index.html"${here.includes("/" + t.folder.toLowerCase() + "/") ? ' aria-current="page"' : ""}>${t.name}</a>`).join("")}</div>`;
     document.body.prepend(bar);
+    const fund = document.createElement("aside");
+    fund.className = "de-fund";
+    fund.setAttribute("aria-label", "Erasmus+");
+    fund.innerHTML = `<div><img src="${root}eu-logo-en.jpg" alt="Co-funded by the European Union" width="640" height="143"><p>Diese Seite ist Teil des Erasmus+-Projekts <b lang="en">Gateway to the World: Developing Language &amp; Digital Skills for Teachers</b>.</p></div>`;
+    document.body.append(fund);
   });
 })();
