@@ -3,8 +3,10 @@
 A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Nothing students do is sent anywhere.
 
 - `index.html` – the start page
-- `tabs.js` – the bar at the top of every page
+- `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
+- `eu-logo-en.jpg` – the EU logo in that note
 - `Vocabulary` – the Wortschatz part
+- `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 
 ## Wortschatz: the exercises
 Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
