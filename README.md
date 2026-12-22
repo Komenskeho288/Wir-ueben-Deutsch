@@ -1,1 +1,51 @@
-# Wir-ueben-Deutsch
+# Wir üben Deutsch – guide for teachers
+
+A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Nothing students do is sent anywhere.
+
+- `index.html` – the start page
+- `tabs.js` – the bar at the top of every page
+- `Vocabulary` – the Wortschatz part
+
+## Wortschatz: the exercises
+Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
+
+- **Richtig schreiben** – a translation and four spellings; one is right.
+- **Was heißt das?** – a German word; choose the translation.
+- **Wort schreiben** – a translation; type the German word.
+- **der, die oder das?** – choose the article.
+- **Plural schreiben** – type the plural.
+- **Hören und schreiben**, **Hören und wählen** – the device's own German voice says the word. If the device has no German voice, students see a message.
+- **Finde den Fehler** – four words, one is spelled wrong.
+
+How typed answers are checked:
+- The article is not needed. If a student types a wrong one, the page says so.
+- A missing capital letter (rucksack, deutschland, guten morgen) is "Fast richtig!". The student corrects it and keeps the point. The first letter of a whole sentence or greeting does not matter.
+- If two words have the same translation, both are accepted. A hint in brackets keeps them apart: `right (not wrong)`, `right (not left)`.
+- `ä`, `ö`, `ü` and `ß` count. There are buttons for them. `ae`, `oe`, `ue` and `ss` are accepted, with a note.
+
+## Changing the words
+All words are in `Vocabulary/words.js`, one per line:
+
+    der Hund, die Hunde = pes
+    das Wetter = počasí
+    die Eltern (Pl.) = rodiče
+    regnen = pršet
+
+Lines starting with `##` are topics. Topics are put in order from A to Z and numbered automatically. Text in brackets in a translation is a hint for students. If a word appears twice, only the first one is used.
+
+To edit on GitHub: open the file, click the pencil, change the lines, click **Commit changes**. The site updates in a minute or two.
+
+## Translation languages
+Czech is in `words.js`. The others are in `Vocabulary/lang`, one file each: English, Slovak, Polish, Croatian, Lithuanian and Ukrainian. Write the German without the plural:
+
+    der Hund = dog
+
+A word with no line is left out when that language is chosen, so add new words to these files too. While a file says `draft: true`, the site says the translations are still being checked. Change it to `draft: false` when a speaker of the language has checked it.
+
+## Wrong spellings that are real words
+The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
+
+The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
+
+## Publishing (once)
+Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/
