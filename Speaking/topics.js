@@ -86,7 +86,7 @@ const TOPICS = [
     { type: "answer", say: "Was magst du?", voice: "w", models: ["Ich mag Pizza.", "Ich mag Äpfel und Bananen."] },
     { type: "answer", say: "Magst du Käse?", voice: "m", models: ["Ja, ich mag Käse.", "Nein, ich mag Käse nicht."] },
     { type: "finish", say: "Ich trinke gern …", voice: "w", models: ["Ich trinke gern Tee.", "Ich trinke gern Wasser und Saft."] },
-    { type: "react", ctx: "Dein Freund sagt:", say: "Ich habe Hunger!", voice: "m", models: ["Hier ist ein Apfel.", "Ich auch! Magst du Pizza?"] },
+    { type: "react", ctx: "Dein Freund sagt:", say: "Ich habe Hunger!", voice: "m", models: ["Hier, ein Apfel für dich!", "Ich auch! Magst du Pizza?"] },
     { type: "question", say: "Ja, ich mag Schokolade.", voice: "w", models: ["Magst du Schokolade?"] },
     { type: "react", ctx: "Deine Freundin sagt:", say: "Meine Katze mag Spaghetti!", voice: "w", models: ["Das ist lustig!", "Meine Katze mag Fisch."] }
   ],
@@ -470,11 +470,11 @@ const TOPICS = [
   intro: "Der Elefant hat Schnupfen!",
   react: [
     { type: "role", ctx: "Du bist krank. Die Ärztin fragt:", say: "Guten Tag! Was tut dir weh?", voice: "w", models: ["Mein Bauch tut weh.", "Mein Kopf tut weh und ich habe Fieber."] },
-    { type: "finish", say: "Ich bin fit. Ich …", voice: "m", models: ["Ich bin fit. Ich jogge jeden Tag.", "Ich bin fit. Ich trainiere oft."] },
+    { type: "finish", say: "Ich bin fit, denn ich …", voice: "m", models: ["Ich bin fit, denn ich laufe jeden Tag.", "Ich bin fit, denn ich trainiere oft."] },
     { type: "react", ctx: "Deine Freundin sagt:", say: "Ich habe Halsschmerzen.", voice: "w", models: ["Oh, das tut mir leid. Gute Besserung!", "Trink Tee! Gute Besserung!"] },
     { type: "question", say: "Mein Bein tut weh.", voice: "m", models: ["Was tut dir weh?", "Was ist los?"] },
     { type: "finish", say: "Man muss viel …", voice: "w", models: ["Man muss viel Wasser trinken.", "Man muss viel schlafen."] },
-    { type: "choose", say: "Was machst du lieber: joggen oder schwimmen?", voice: "m", models: ["Ich schwimme lieber. Das ist gesund.", "Ich jogge lieber. Ich bin gern im Park."] },
+    { type: "choose", say: "Was machst du lieber: laufen oder schwimmen?", voice: "m", models: ["Ich schwimme lieber. Das ist gesund.", "Ich laufe lieber. Ich bin gern im Park."] },
     { type: "question", say: "Ja, ich habe Fieber.", voice: "w", models: ["Hast du Fieber?"] },
     { type: "react", ctx: "Dein Freund sagt:", say: "Ich esse jeden Tag nur Schokolade!", voice: "m", models: ["Das ist nicht gesund!", "Du musst auch Obst essen!"] }
   ],
@@ -503,7 +503,7 @@ const TOPICS = [
     { type: "answer", say: "Wo warst du in den Ferien?", voice: "w", models: ["Ich war am Meer.", "Ich war zu Hause. Das war auch schön."] },
     { type: "question", say: "Das Wetter war super!", voice: "m", models: ["Wie war das Wetter?"] },
     { type: "finish", say: "In den Ferien habe ich …", voice: "w", models: ["In den Ferien habe ich viel gespielt.", "In den Ferien habe ich einen Film gesehen."] },
-    { type: "react", ctx: "Dein Freund sagt:", say: "Ich war auf einer Insel!", voice: "m", models: ["Toll! Wie war es?", "Super! Hast du Fotos?"] },
+    { type: "react", ctx: "Dein Freund sagt:", say: "Ich war auf einer Insel!", voice: "m", models: ["Toll! Wie war das Wetter?", "Super! Hast du Fotos?"] },
     { type: "choose", say: "Was findest du besser: das Meer oder die Berge?", voice: "w", models: ["Ich finde das Meer besser. Ich bade gern.", "Ich finde die Berge besser. Ich wandere gern."] },
     { type: "question", say: "Ich bin mit dem Zug gefahren.", voice: "m", models: ["Wie bist du gefahren?", "Bist du mit dem Auto gefahren?"] },
     { type: "react", ctx: "Deine Freundin sagt:", say: "Das Hotel war schrecklich!", voice: "w", models: ["Oh nein! Was war das Problem?", "Das tut mir leid. War das Zimmer klein?"] },
@@ -535,7 +535,7 @@ const TOPICS = [
     { type: "finish", say: "Heute muss ich …", voice: "m", models: ["Heute muss ich Mathe lernen.", "Heute muss ich Hausaufgaben machen."] },
     { type: "question", say: "Wir haben um neun Uhr Deutsch.", voice: "w", models: ["Wann haben wir Deutsch?", "Was haben wir um neun Uhr?"] },
     { type: "react", ctx: "Dein Freund sagt:", say: "Morgen haben wir einen Test!", voice: "m", models: ["Oh nein! Ich muss lernen.", "Kein Problem. Wir können zusammen lernen."] },
-    { type: "role", ctx: "Du bist im Unterricht. Die Lehrerin fragt:", say: "Verstehst du das?", voice: "w", models: ["Ja, das ist einfach.", "Nein. Können Sie das noch einmal sagen, bitte?"] },
+    { type: "role", ctx: "Du bist im Unterricht. Die Lehrerin fragt:", say: "Verstehst du das?", voice: "w", models: ["Ja, das ist einfach.", "Nein, können Sie das noch einmal sagen, bitte?"] },
     { type: "choose", say: "Was ist besser: Mathe oder Kunst?", voice: "m", models: ["Kunst ist besser. Ich male gern.", "Mathe ist besser. Das ist interessant."] },
     { type: "react", ctx: "Deine Freundin sagt:", say: "Ich habe eine Eins in Chemie!", voice: "w", models: ["Super! Du bist gut in Chemie.", "Toll! Kannst du mir helfen?"] },
     { type: "finish", say: "In der Pause …", voice: "m", models: ["In der Pause spreche ich mit meinen Freunden.", "In der Pause esse ich ein Brot."] }
@@ -749,7 +749,7 @@ const TOPICS = [
   intro: "Der Frosch hat eine Krone.",
   react: [
     { type: "answer", say: "Welches Märchen magst du?", voice: "w", models: ["Ich mag den Froschkönig.", "Ich mag Hänsel und Gretel, weil es spannend ist."] },
-    { type: "finish", say: "Es war einmal ein König. Er …", voice: "m", models: ["Es war einmal ein König. Er war sehr reich.", "Es war einmal ein König. Er hatte drei Töchter."] },
+    { type: "finish", say: "Es war einmal ein König. Er war …", voice: "m", models: ["Es war einmal ein König. Er war sehr reich.", "Es war einmal ein König. Er war arm, aber klug."] },
     { type: "role", ctx: "Du bist im Märchen. Die gute Hexe fragt:", say: "Du hast einen Wunsch. Was wünschst du dir?", voice: "w", models: ["Ich möchte fliegen.", "Ich möchte sehr klug sein."] },
     { type: "question", say: "Der Schatz ist im Brunnen.", voice: "m", models: ["Wo ist der Schatz?"] },
     { type: "react", ctx: "Ein Frosch sagt zu dir:", say: "Küss mich! Ich bin ein Prinz!", voice: "m", models: ["Nein, danke! Du bist mir zu nass.", "Wirklich? Das glaube ich dir nicht."] },
@@ -938,7 +938,7 @@ const TOPICS = [
     { type: "finish", say: "Ein Vorteil von der Stadt ist, dass …", voice: "m", models: ["Ein Vorteil von der Stadt ist, dass viele Busse fahren.", "Ein Vorteil von der Stadt ist, dass man überall einkaufen kann."] },
     { type: "question", say: "Auf dem Land ist die Luft besser.", voice: "w", models: ["Wo ist die Luft besser?"] },
     { type: "react", ctx: "Dein Freund sagt:", say: "Wir ziehen auf einen Bauernhof um!", voice: "m", models: ["Toll! Habt ihr dann auch Tiere?", "Wirklich? Ist das nicht weit weg?"] },
-    { type: "question", say: "Nein, unser Dorf hat kein Theater.", voice: "w", models: ["Gibt es in eurem Dorf ein Theater?", "Hat euer Dorf ein Theater?"] },
+    { type: "question", say: "Nein, unser Dorf hat kein Kino.", voice: "w", models: ["Gibt es in eurem Dorf ein Kino?", "Hat euer Dorf ein Kino?"] },
     { type: "finish", say: "In der Großstadt ist es lauter als …", voice: "m", models: ["In der Großstadt ist es lauter als auf dem Land.", "In der Großstadt ist es lauter als in einem Dorf."] },
     { type: "role", ctx: "Du bist neu im Haus. Die Nachbarin fragt:", say: "Hallo! Wie gefällt dir die neue Wohnung?", voice: "w", models: ["Danke, sehr gut! Der Balkon ist toll.", "Sie ist schön, aber die Straße ist laut."] },
     { type: "react", ctx: "Dein Freund sagt:", say: "Wir stehen schon eine Stunde im Stau!", voice: "m", models: ["Nächstes Mal fahren wir mit der U-Bahn.", "Dann komme ich allein ins Kino. Schade!"] }
