@@ -5,7 +5,8 @@
   const TABS = [
     { name: "Wortschatz", folder: "Vocabulary" },
     { name: "Hören", folder: "Listening" },
-    { name: "Lesen", folder: "Reading" }
+    { name: "Lesen", folder: "Reading" },
+    { name: "Grammatik", folder: "Grammar" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
