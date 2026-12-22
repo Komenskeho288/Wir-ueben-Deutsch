@@ -5,6 +5,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `index.html` – the start page
 - `tabs.js` – the bar at the top of every page
 - `Vocabulary` – the Wortschatz part
+- `Grammar` – the Grammatik part
 
 ## Wortschatz: the exercises
 Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
@@ -46,6 +47,33 @@ A word with no line is left out when that language is chosen, so add new words t
 The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
 
 The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
+
+## Grammatik: the two pages
+- **Baue den Satz** – a Czech sentence and empty boxes. Each box has four options. A wrong choice shows the right word, and there is no second try. Students choose the level, the grammar, the number of sentences and the time (or no time) at the start.
+- **Was ändert sich?** – students change one thing (the person, the time, the verb or the kind of sentence) and see what happens to the verb. This page makes its own sentences from the lists at the top of `Grammar/change.js`.
+
+## Changing the sentences
+The sentences are in `Grammar/sets`, one file per level: `a0.js`, `a1.js`, `a2.js`. One line per sentence:
+
+    Já jsem Emil. = Ich{Du|Er|Wir} bin{bist|ist|sind} Emil .
+
+- First the Czech, then ` = `, then the German.
+- The wrong options go in `{ }` straight after the right word, with `|` between them. Write three.
+- A word without `{ }` is already filled in.
+- Put a space before `. , ? !`
+- `_` joins words into one box: `Guten_Morgen{Gute Morgen|Guter Morgen|Gutes Morgen}`. Inside `{ }` use a normal space.
+- A new set starts with a line like `## Perfekt: haben oder sein?`
+
+Check that every wrong option is really wrong. German word order is free at the start: *Heute spiele ich* and *Ich spiele heute* are both right. So never offer *Heute* as a wrong first word when it is in the sentence.
+
+## Other languages for the Czech sentences
+Add a file such as `Grammar/lang/en.js`, with the German sentence first:
+
+    GRAMMAR_LANG.en = `
+    Ich bin Emil. = I am Emil.
+    `;
+
+Then add `{ code: "en", own: "English" }` to `LANGS` in `Grammar/app.js`. The language menu appears by itself. A sentence that is not in the file stays in Czech.
 
 ## Publishing (once)
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/
