@@ -4,11 +4,15 @@
 (function () {
   const TABS = [
     { name: "Wortschatz", folder: "Vocabulary" },
-    { name: "Hören", folder: "Listening" },
-    { name: "Lesen", folder: "Reading" },
     { name: "Grammatik", folder: "Grammar" },
+    { name: "Lesen", folder: "Reading" },
+    { name: "Hören", folder: "Listening" },
+    { name: "Sprechen", folder: "Speaking" },
     { name: "Spiele", folder: "Playtime" }
   ];
+  /* A teacher's link, e.g. …/Wir-ueben-Deutsch/?teacher=NOV, remembers the teacher code on this device and locks it (see send.js). */
+  const code = new URLSearchParams(location.search).get("teacher");
+  if (code) try { localStorage.setItem("de-teacher", code.trim().toUpperCase()); localStorage.setItem("de-teacherLink", "1"); } catch (e) {}
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
   css.textContent = `
@@ -33,7 +37,7 @@
     const fund = document.createElement("aside");
     fund.className = "de-fund";
     fund.setAttribute("aria-label", "Erasmus+");
-    fund.innerHTML = `<div><img src="${root}eu-logo-cs.jpg" alt="Spolufinancováno Evropskou unií" lang="cs" width="640" height="152"><p lang="cs">Tato stránka je součástí projektu Erasmus+ <b>Brána do světa: rozvoj jazykových a digitálních dovedností učitelů</b>.</p></div>`;
+    fund.innerHTML = `<div><img src="${root}eu-logo-cs.jpg" alt="Spolufinancováno Evropskou unií" lang="cs" width="640" height="152"><p lang="cs">Aplikace vznikla v rámci projektu Erasmus+ <b>Brána do světa: Rozvoj jazykových a digitálních dovedností učitelů</b>.</p></div>`;
     document.body.append(fund);
   });
 })();

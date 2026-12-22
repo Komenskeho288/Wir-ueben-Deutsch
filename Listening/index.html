@@ -134,9 +134,9 @@ textarea { display: block; width: 100%; min-height: 200px; margin-top: 12px; bor
 footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 
 /* Themen A–Z: a list on the left on wide screens, a fold-out box above the page on phones. */
-.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; }
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 266px minmax(0, 1fr); gap: 16px; }
 .shell .wrap { margin: 0; width: 100%; }
-.toc-side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding-block: 28px 24px; }
+.toc-side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 0 24px 16px; }
 .toc summary { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; list-style: none; cursor: pointer; padding: 8px 0; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc summary::after { content: " ▾"; color: var(--muted); }
@@ -152,7 +152,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 @media (min-width: 1000px) { .toc summary { pointer-events: none; } .toc summary::after, .toc[open] summary::after { content: ""; } }
 @media (max-width: 999px) {
   .shell { display: block; }
-  .toc-side { position: static; max-height: none; overflow: visible; padding: 12px 0 0; }
+  .toc-side { position: static; max-height: none; overflow: visible; max-width: 952px; margin: 0 auto; padding: 12px 16px 0; }
   .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
   .toc ol { max-height: 60vh; overflow-y: auto; padding-bottom: 8px; }
 }
@@ -182,13 +182,15 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
 <aside class="toc-side"><details class="toc" id="toc"><summary>Themen A–Z</summary><ol id="toc-list"></ol></details></aside>
 <div class="wrap">
   <main id="app"></main>
-  <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimmen macht ein Computer. Deine Ergebnisse bleiben auf diesem Gerät.</footer>
+  <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimmen macht ein Computer. <span data-send="off">Deine Ergebnisse bleiben auf diesem Gerät.</span><span data-send="on" hidden>Deine Ergebnisse bleiben auf diesem Gerät. Nur wenn du sie sendest, bekommt sie deine Lehrerin oder dein Lehrer.</span> <a href="sources.html">Quellen</a></footer>
 </div>
 </div>
 
 <!-- The texts live in lessons.js. Edit that file to add or change them. -->
 <script src="lessons.js"></script>
 <script src="recordings.js"></script>
+<script src="../teachers.js"></script>
+<script src="../send.js"></script>
 <script>
 /* You don't need to change anything in this file. The texts are in lessons.js. */
 const $ = (s, el = document) => el.querySelector(s);
@@ -283,15 +285,15 @@ function compare(typed, answer) {
   const T = toWords(typed), A = toWords(answer), n = T.length, m = A.length;
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = same(T[i], A[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const html = []; let i = 0, j = 0, right = 0, near = 0, wrong = 0;
+  const html = [], marks = []; let i = 0, j = 0, right = 0, near = 0, wrong = 0;
   while (i < n || j < m) {
     if (i < n && j < m && same(T[i], A[j])) {
       const c = noCapital(T[i], A[j]); right++; if (c) near++;
-      html.push(`<span class="${c ? "d-near" : "d-ok"}">${esc(T[i].t)}</span>`); i++; j++;
-    } else if (i < n && (j >= m || dp[i + 1][j] >= dp[i][j + 1])) { wrong++; html.push(`<span class="d-bad">${esc(T[i].t)}</span>`); i++; }
-    else { html.push(`<span class="d-gap">___</span>`); j++; }
+      html.push(`<span class="${c ? "d-near" : "d-ok"}">${esc(T[i].t)}</span>`); marks.push([T[i].t, c ? "near" : "ok"]); i++; j++;
+    } else if (i < n && (j >= m || dp[i + 1][j] >= dp[i][j + 1])) { wrong++; html.push(`<span class="d-bad">${esc(T[i].t)}</span>`); marks.push([T[i].t, "bad"]); i++; }
+    else { html.push(`<span class="d-gap">___</span>`); marks.push([A[j].t, "miss"]); j++; }
   }
-  return { html: html.join(" "), right, near, wrong, total: m, ok: right === m && !wrong };
+  return { html: html.join(" "), marks, right, near, wrong, total: m, ok: right === m && !wrong };
 }
 
 /* ---------- Sound ----------
@@ -353,7 +355,10 @@ function home() {
 function lesson(L) {
   silence();
   document.title = `${L.title} – Hören – Wir üben Deutsch`;
-  const D = parse(L), store = work(L.id), W = Object.assign({ voice: L.speaker || "w", text: "", checked: false }, store.get({})), keep = () => store.set(W);
+  const D = parse(L), store = work(L.id), W = Object.assign({ voice: L.speaker || "w", text: "", checked: false, first: {} }, store.get({}));
+  /* W.first holds the first tries, for the step "Senden". */
+  let sending = null;
+  const keep = () => store.set(W), firstTry = (part, i, row) => { const p = W.first[part] || (W.first[part] = {}); if (!p[i]) { p[i] = row; keep(); if (sending) sending.draw(); } };
   const url = part => `audio/${W.voice}/${L.id}${part}.mp3`;
   /* Say sentence i, or word i of the word dictation. */
   function say(kind, i, done) {
@@ -362,7 +367,7 @@ function lesson(L) {
     if (ends) playPart(url(kind === "words" ? "-w" : ""), i ? ends[i - 1] : 0, ends[i], done);
     else speak(kind === "words" ? D.words[i] : D.sentences[i], done);
   }
-  const steps = [["listen", "Hören"], D.questions.length && ["quiz", "Quiz"], D.finish.length && ["finish", "Sätze ergänzen"], ["dict", "Diktat"], ["text", "Text lesen"]].filter(Boolean);
+  const steps = [["listen", "Hören"], D.questions.length && ["quiz", "Quiz"], D.finish.length && ["finish", "Sätze ergänzen"], ["dict", "Diktat"], ["text", "Text lesen"], SEND.on && ["send", "Senden"]].filter(Boolean);
   const head = id => { const n = steps.findIndex(s => s[0] === id); return `<div class="step-title"><span class="step-num">${n + 1}</span><h3>${steps[n][1]}</h3></div>`; };
   const NOHELP = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false"';
   const letters = `<div class="letters">${[..."äöüßÄÖÜ"].map(c => `<button type="button" tabindex="-1">${c}</button>`).join("")}</div>`;
@@ -410,7 +415,8 @@ function lesson(L) {
       <button class="btn" id="t-show">Text zeigen</button>
       <div class="text" id="t-text" hidden><p class="hint">Klick auf einen Satz und hör ihn noch einmal.${some ? " Die Sätze aus dem Diktat sind unterstrichen." : ""}</p>
         ${(() => { let k = 0; return D.paras.map(p => `<p>${p.map(s => { const i = k++; return `<button class="sent${some && D.dict.includes(i) ? " dict" : ""}" data-s="${i}">${esc(s)}</button>`; }).join(" ")}</p>`).join(""); })()}</div>
-    </section>`;
+    </section>
+    ${SEND.on ? `<section class="step" id="s-send">${head("send")}<p class="hint">${SEND.hint} Nur dein erster Versuch zählt.</p><div id="send-box"></div></section>` : ""}`;
 
   $("#back").onclick = () => { location.hash = ""; };
   $$("[data-jump]").forEach(b => b.onclick = () => $("#s-" + b.dataset.jump).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
@@ -440,6 +446,7 @@ function lesson(L) {
   $$(".q").forEach(f => $$(".opt", f).forEach(b => b.onclick = () => {
     const i = +f.dataset.q, o = D.questions[i].options[+b.dataset.o];
     if (!(i in first)) first[i] = o.right;
+    firstTry("Quiz", i, [D.questions[i].q, o.text, D.questions[i].options.find(x => x.right).text, o.right]);
     if (o.right) {
       b.classList.add("right"); $$(".opt", f).forEach(x => x.disabled = true);
       if (o.pic) b.insertAdjacentHTML("beforeend", `<span>${esc(o.text)}</span>`);
@@ -467,6 +474,7 @@ function lesson(L) {
       /* In a list of single words the first letter matters too: Katze, not katze. */
       const small = kind === "words" ? toWords(inp.value).some((w, k) => { const a = toWords(answer)[k]; return a && a.t !== a.t.toLowerCase() && w.t === w.t.toLowerCase(); }) : c.near > 0;
       if (!(i in tries[kind])) tries[kind][i] = c.ok;
+      firstTry(kind === "finish" ? "Sätze" : "Wörter", i, [kind === "finish" ? D.finish[i].start + " …" : "", inp.value.trim(), answer, c.ok]);
       if (c.ok && small) { fb.innerHTML = `<span class="near-msg">Fast richtig!</span> Achte auf große Buchstaben.`; inp.focus(); return; }
       if (c.ok) {
         const note = spellOut(inp.value) === inp.value && spellOut(answer) !== answer ? ` <span class="muted">Man schreibt: <b>${esc(answer)}</b></span>` : "";
@@ -504,16 +512,18 @@ function lesson(L) {
     if (!ta.value.trim()) return ta.focus();
     try { await navigator.clipboard.writeText(ta.value); msg.textContent = "Kopiert!"; } catch (e) { ta.select(); msg.textContent = "Drück Strg + C."; }
   };
-  $("#d-check").onclick = () => {
+  const checkDictation = () => {
     if (toWords(ta.value).length < 3) { msg.textContent = "Schreib zuerst das Diktat."; ta.focus(); return; }
     msg.textContent = "";
     const c = compare(ta.value, D.dict.map(i => D.sentences[i]).join(" "));
+    if (!W.dict) { W.dict = { right: c.right, total: c.total, marks: c.marks, text: ta.value }; keep(); if (sending) sending.draw(); }
     if (!W.checked) { W.checked = true; keep(); saveScore(L.id, "dict", c.right, c.total); }       // only the first check counts
     $("#d-result").innerHTML = `<div style="margin-top:12px"><span class="big-score">${Math.round(c.right / c.total * 100)} %</span> ${c.right} von ${c.total} Wörtern richtig</div>
       <div class="box">${c.html}</div>
       <p class="small muted">${[c.wrong && "Rot = falsch.", c.right < c.total && "___ = Hier fehlt ein Wort.", c.near && "Gelb = Achte auf große Buchstaben."].filter(Boolean).join(" ")}</p>`;
     unlock();
   };
+  $("#d-check").onclick = checkDictation;
 
   /* 5. Text: closed until the dictation has been checked once */
   const unlock = () => { $("#lock").hidden = W.checked; $("#t-show").disabled = !W.checked; };
@@ -523,6 +533,22 @@ function lesson(L) {
     quiet(); $$(".sent.now").forEach(x => x.classList.remove("now"));
     b.classList.add("now"); say("sentences", +b.dataset.s, () => b.classList.remove("now"));
   });
+
+  /* 6. Send (send.js): the results, or the dictation with the results */
+  if (SEND.on) {
+    const parts = () => [["Quiz", D.questions.length], ["Sätze", D.finish.length], ["Wörter", D.words.length]].filter(p => p[1]).map(([name, n]) => { const p = W.first[name] || {}; return { name, n, rows: Object.keys(p).sort((a, b) => a - b).map(k => p[k]) }; });
+    const scores = () => [...parts().filter(p => p.rows.length === p.n).map(p => [p.name, p.rows.filter(r => r[3]).length, p.n]), ...(W.dict ? [["Diktat", W.dict.right, W.dict.total]] : [])];
+    const data = more => ({ scores: JSON.stringify(scores()), detail: JSON.stringify({ parts: parts().filter(p => p.rows.length).map(p => [p.name, p.rows]), ...more }) });
+    sending = SEND.wire($("#send-box"), {
+      site: "hoeren", title: L.title, level: L.level, stays: "Deine Arbeit bleibt hier.",
+      done: () => [...parts().map(p => p.name), "Diktat"].map(name => { const s = scores().find(x => x[0] === name); return [name, s && `${s[1]} von ${s[2]}${name === "Diktat" ? " Wörtern" : ""}`]; }),
+      buttons: [
+        { kind: "results", text: "Ergebnisse senden", check: () => scores().length ? "" : "Mach zuerst eine Übung fertig.", data: () => data() },
+        /* Not checked yet: sending counts as the first check. */
+        { kind: "work", text: "Diktat und Ergebnisse senden", check: () => { if (!W.dict) checkDictation(); return W.dict ? "" : "Schreib zuerst das Diktat."; }, data: () => ({ ...data({ marks: W.dict.marks }), text: W.dict.text }) }
+      ]
+    });
+  }
 
   /* Buttons for ä, ö, ü, ß write into the box used last */
   $$(".letters").forEach(bar => {

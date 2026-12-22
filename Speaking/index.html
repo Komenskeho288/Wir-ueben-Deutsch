@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprechen – Wir üben Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f6fb; --surface: #ffffff; --ink: #15203a; --muted: #56627c; --line: #dbe2ee;
+  --accent: #2346c4; --accent-soft: #e4eafc;
+  --good: #1d7f47; --good-soft: #def3e6; --bad: #b8332b; --bad-soft: #fbe3e1; --near: #7a5200; --near-soft: #fff3cf;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1321; --surface: #171f33; --ink: #e7ecf6; --muted: #9ba7c0; --line: #2a3552;
+    --accent: #93abff; --accent-soft: #1f2b4f;
+    --good: #5fd08e; --good-soft: #143524; --bad: #ff867c; --bad-soft: #3d1a18; --near: #ffd36b; --near-soft: #3a2f10;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+.wrap { max-width: 952px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.site-head { background: #ff3d68; color: #1c0710; }
+.site-head .wrap { padding-block: 24px 28px; }
+.brand { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+.tagline { margin: 6px 0 0; max-width: 60ch; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.warn { background: var(--bad-soft); color: var(--bad); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font-size: 0.9rem; }
+
+/* Topics */
+.level-title { font-size: 1.5rem; margin: 28px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; }
+.card:hover { border-color: var(--accent); }
+.card h3 { font-size: 1.25rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.card .best { margin-top: auto; padding-top: 6px; color: var(--good); font-size: 0.85rem; font-weight: 500; }
+.num { color: var(--accent); margin-right: 0.35em; }
+.gtag { font-size: 0.78rem; border: 1px solid var(--line); color: var(--muted); padding: 1px 9px; border-radius: 999px; }
+
+/* Lesson */
+.back { display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+.back svg { width: 18px; height: 18px; fill: currentColor; }
+.lesson-head { margin-bottom: 16px; }
+.lesson-head h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
+.level { font-family: var(--font-display); font-weight: 800; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 6px; }
+.jump { margin-bottom: 18px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; min-width: 0; scroll-margin-top: 12px; }
+.step-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.step-num { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+.step-title h3 { font-size: 1.35rem; }
+.step h4 { font-size: 1.05rem; margin: 22px 0 8px; }
+.hint { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; max-width: 65ch; }
+.status { font-size: 0.85rem; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Speaking */
+.task { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin: 14px 0 2px; }
+.ctx { margin: 0; color: var(--muted); }
+.said { font-size: clamp(1.3rem, 4vw, 1.7rem); font-weight: 500; line-height: 1.35; margin: 6px 0 12px; }
+.said.closed { color: var(--muted); }
+.stage { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 20px; align-items: center; margin: 18px 0; padding: 16px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+.ring { width: 124px; height: 124px; display: block; }
+.ring .track { fill: none; stroke: var(--line); stroke-width: 10; }
+.ring .left { fill: none; stroke: #ffb800; stroke-width: 10; stroke-linecap: round; }
+.ring .left.talk { stroke: #ff5470; }
+.ring text { font: 800 30px var(--font-display); fill: var(--ink); text-anchor: middle; }
+.msg { margin: 0 0 10px; font-weight: 500; }
+.msg.bad { color: var(--bad); }
+a.btn { text-decoration: none; }
+.btn.big { padding: 13px 22px; font-size: 1.05rem; font-weight: 600; }
+.btn.rec { background: #c9203f; border-color: #c9203f; color: #fff; }
+.level-bar { height: 10px; width: 100%; max-width: 300px; margin: 0 0 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.level-bar i { display: block; height: 100%; width: 0; background: var(--good); }
+.mine { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.mine audio { flex: 1 1 260px; max-width: 460px; height: 44px; }
+.example { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; margin-top: 8px; border-radius: 8px; background: var(--accent-soft); }
+.say { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: var(--surface); display: grid; place-items: center; }
+.say svg { width: 21px; height: 21px; fill: currentColor; }
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.picture { display: block; width: 100%; max-width: 760px; height: auto; border-radius: var(--radius); margin: 4px 0 16px; }
+.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 28px; }
+.step .help h4 { margin: 8px 0 6px; }
+.help ul { margin: 0; padding-left: 20px; }
+.bits { display: flex; flex-wrap: wrap; gap: 6px; }
+.bits span { background: var(--accent-soft); border-radius: 8px; padding: 4px 11px; }
+.safe { background: var(--near-soft); color: var(--near); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; margin: 0 0 14px; }
+.answers { list-style: none; margin: 0; padding: 0; }
+.answers li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+
+footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
+
+/* Themen A–Z: a list on the left on wide screens, a fold-out box above the page on phones. */
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 266px minmax(0, 1fr); gap: 16px; }
+.shell .wrap { margin: 0; width: 100%; }
+.toc-side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 0 24px 16px; }
+.toc summary { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; list-style: none; cursor: pointer; padding: 8px 0; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: " ▾"; color: var(--muted); }
+.toc[open] summary::after { content: " ▴"; }
+.toc ol { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.9rem; }
+.toc a { display: flex; gap: 6px; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.toc a:hover { background: var(--accent-soft); }
+.toc a[aria-current="page"] { background: var(--accent); color: var(--surface); }
+.toc a[aria-current="page"] .tnum { color: inherit; }
+.tlevel { margin-left: auto; color: var(--muted); font-size: 0.8rem; }
+.toc a[aria-current="page"] .tlevel { color: inherit; }
+.tnum { min-width: 1.7em; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (min-width: 1000px) { .toc summary { pointer-events: none; } .toc summary::after, .toc[open] summary::after { content: ""; } }
+@media (max-width: 999px) {
+  .shell { display: block; }
+  .toc-side { position: static; max-height: none; overflow: visible; max-width: 952px; margin: 0 auto; padding: 12px 16px 0; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
+  .toc ol { max-height: 60vh; overflow-y: auto; padding-bottom: 8px; }
+}
+@media (min-width: 1000px) {
+  .in-lesson .shell { display: block; }
+  .in-lesson .shell .wrap { margin: 0 auto; }
+  .in-lesson .toc-side { display: none; }
+}
+
+@media (max-width: 520px) { .step { padding: 16px; } .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; } .stage .row { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="../tabs.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <h1 class="brand">Sprechen</h1>
+  <p class="tagline">Hier sprichst du Deutsch.</p>
+</div></header>
+<div class="shell">
+<aside class="toc-side"><details class="toc" id="toc"><summary>Themen A–Z</summary><ol id="toc-list"></ol></details></aside>
+<div class="wrap">
+  <main id="app"></main>
+  <footer>Deine Aufnahmen bleiben auf diesem Gerät. Sie sind weg, wenn du das Thema verlässt. <span data-send="off">Niemand bekommt sie.</span><span data-send="on" hidden>Nur wenn du sie sendest, bekommt sie deine Lehrerin oder dein Lehrer.</span> Alle Texte und Bilder sind für diese Seiten gemacht. Die Stimmen macht ein Computer.</footer>
+</div>
+</div>
+
+<!-- The topics live in topics.js. Edit that file to add or change them. -->
+<script src="topics.js"></script>
+<script src="recordings.js"></script>
+<script src="../teachers.js"></script>
+<script src="../send.js"></script>
+<script>
+/* You don't need to change anything in this file. The topics are in topics.js. */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {
+  play: svg("M8 5v14l11-7z"), stop: svg("M6 6h12v12H6z"), pause: svg("M6 5h4v14H6zM14 5h4v14h-4z"), again: svg("M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"),
+  mic: svg("M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"),
+  save: svg("M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"),
+  speak: svg("M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"),
+  back: svg("M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z")
+};
+const PRAISE = ["Super!", "Toll!", "Klasse!", "Sehr gut!", "Wunderbar!", "Prima!", "Spitze!"];
+const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+const TASK = { answer: "Antworte.", finish: "Ergänze den Satz.", question: "Das ist die Antwort. Wie ist die Frage?", react: "Was sagst du?", choose: "Wähle und sag, warum.", role: "Rollenspiel: Was sagst du?" };
+
+/* ---------- Saving ----------
+   All German and English sites share one address, so every saved item starts with "de-".
+   Only the level and the finished parts are saved. Recordings are never saved. */
+const box = k => ({
+  get(d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+});
+const settings = box("de-speak-settings"), finished = box("de-speak-done");
+const state = Object.assign({ level: "", grammar: false }, settings.get({}));
+const save = () => settings.set(state);
+function markDone(id, part) { const all = finished.get({}), mine = all[id] || []; if (!mine.includes(part)) { all[id] = [...mine, part]; finished.set(all); } }
+
+const LEVELS = [...new Set(TOPICS.map(t => t.level))].sort();
+/* All topics from A to Z. A topic has the same number in the list, on its card and on its page. */
+const SORTED = [...TOPICS].sort((a, b) => a.title.localeCompare(b.title, "de"));
+const number = t => SORTED.indexOf(t) + 1;
+
+/* ---------- Sound ----------
+   The recording if there is one for exactly these words, otherwise the German voice of the device. */
+const synth = window.speechSynthesis;
+let voices = [], anyVoices = false, clip = null, turn = 0;
+function loadVoices() { const all = synth ? synth.getVoices() : []; anyVoices = all.length > 0; voices = all.filter(v => /^de([-_]|$)/i.test(v.lang)); }
+const noVoice = () => !synth || (anyVoices && !voices.length);
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function silence() { turn++; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); $$("audio").forEach(a => a.pause()); }
+/* done(false) means that nothing could be played. */
+function say(key, text, done) {
+  silence();
+  const mine = turn, end = ok => { if (mine === turn && done) done(ok); };
+  const device = () => {
+    if (mine !== turn) return;
+    if (noVoice()) return end(false);        // an English or Czech voice reading German would teach the wrong sounds
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*…/, ""));
+    const de = v => /^de[-_]DE/i.test(v.lang), v = voices.find(v => de(v) && /natural|google|online/i.test(v.name)) || voices.find(de) || voices[0];
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : "de-DE"; u.rate = 0.8; u.onend = () => end(true); u.onerror = () => end(false);
+    synth.speak(u);
+  };
+  if (typeof RECORDINGS === "undefined" || RECORDINGS[key] !== text) return device();
+  const c = clip = new Audio(`audio/${key}.mp3`); let failed = false;
+  const fail = () => { if (!failed) { failed = true; device(); } };
+  c.onended = () => end(true); c.onerror = fail; c.play().catch(fail);
+}
+
+/* ---------- Microphone ----------
+   It stays on while a topic is open, so the browser asks only once. It is switched off when the student leaves. */
+let mic = null, noMic = false;
+function releaseMic() { if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; }
+async function openMic() {
+  if (mic && mic.getAudioTracks().some(t => t.readyState === "live")) return mic;
+  if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error("no microphone");
+  return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+}
+/* Records until stop(). Resolves with { url, type, silent, data (base64, for sending) }, or null if nothing was recorded. */
+function recorder(stream, bar) {
+  const chunks = []; let mr, ctx, frame, peak = -1, dropped = false, finish;
+  try { mr = new MediaRecorder(stream, { audioBitsPerSecond: 32000 }); } catch (e) { mr = new MediaRecorder(stream); }
+  const result = new Promise(r => { finish = r; });
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    cancelAnimationFrame(frame); if (ctx) ctx.close().catch(() => {});
+    if (dropped) return;
+    const blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || mr.mimeType || "audio/webm" });
+    if (blob.size < 500) return finish(null);
+    const file = new FileReader(), done = () => finish({ url: URL.createObjectURL(blob), type: blob.type, silent: peak >= 0 && peak < 3, data: String(file.result || "").split(",")[1] || "" });
+    file.onload = file.onerror = done; file.readAsDataURL(blob);
+  };
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(stream).connect(an);
+    const d = new Uint8Array(an.fftSize);
+    const look = () => { an.getByteTimeDomainData(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128)); if (ctx.state === "running") peak = Math.max(peak, m); bar.style.width = Math.min(100, m / 64 * 100) + "%"; frame = requestAnimationFrame(look); };
+    look();
+  } catch (e) {}
+  mr.start();
+  return { result, stop() { if (mr.state !== "inactive") mr.stop(); }, drop() { dropped = true; this.stop(); },
+    canPause: !!mr.pause, pause() { if (mr.state === "recording") mr.pause(); }, resume() { if (mr.state === "paused") mr.resume(); } };
+}
+
+/* ---------- Think, then talk ----------
+   One stage with a clock: first time to think, then the recording starts by itself.
+   o: { think, talk, pause, hear (say something first; calls back when ready), onDone(recording or null), first (text of the start button), hint } */
+let active = null;                                  // only one stage runs at a time
+function halt() { silence(); if (active) { const a = active; active = null; a(); } }
+function clock(sec, of, talk) {
+  const r = 54, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 124 124" aria-hidden="true"><circle class="track" cx="62" cy="62" r="${r}"/>${sec > 0 ? `<circle class="left${talk ? " talk" : ""}" cx="62" cy="62" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - sec / of)}" transform="rotate(-90 62 62)"/>` : ""}<text x="62" y="73">${sec}</text></svg>`;
+}
+function stage(el, o) {
+  el.innerHTML = `<div class="stage"><div data-clock></div><div>
+    <p class="msg" data-msg role="status"></p><div class="level-bar" data-level hidden><i></i></div>
+    <div class="row"><button class="btn primary big" data-main></button><button class="btn" data-pause hidden></button><button class="btn" data-nomic hidden>Ohne Mikrofon üben</button></div></div></div>`;
+  const msg = $("[data-msg]", el), main = $("[data-main]", el), pauseB = $("[data-pause]", el), noMicB = $("[data-nomic]", el), level = $("[data-level]", el), dial = $("[data-clock]", el);
+  const tell = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+  const button = (icon, text, rec, on) => { main.innerHTML = icon + text; main.classList.toggle("rec", !!rec); main.disabled = !on; main.onclick = on; };
+  let tick = 0, rec = null, run = 0, tried = false;
+  const clear = () => { run++; clearInterval(tick); if (rec) rec.drop(); rec = null; level.hidden = true; pauseB.hidden = true; };
+  const count = (sec, talk, end) => {
+    let left = sec, wait = false;
+    clearInterval(tick); dial.innerHTML = clock(left, sec, talk);
+    tick = setInterval(() => { if (wait) return; left--; dial.innerHTML = clock(left, sec, talk); if (left <= 0) { clearInterval(tick); end(); } }, 1000);
+    return w => { wait = w; };
+  };
+  const rest = () => { clear(); dial.innerHTML = clock(o.think, o.think); noMicB.hidden = true; button(tried ? ICON.again : o.hear ? ICON.play : ICON.mic, tried ? "Noch einmal" : o.first, false, begin); };
+  const idle = () => { rest(); tell(o.hint); };
+  function begin() {
+    halt(); active = idle; tried = false; const mine = ++run;
+    if (!o.hear) return think();
+    tell("Hör zu."); button(ICON.speak, "Hör zu …", false, null);
+    o.hear(ok => { if (mine === run) think(ok === false ? "Dein Gerät hat keine deutsche Stimme. Lies den Satz." : ""); });
+  }
+  function think(note) {
+    tell((note ? note + " " : "") + "Denk nach. Dann startet die Aufnahme.");
+    button(ICON.mic, "Jetzt sprechen", false, talk);
+    count(o.think, false, talk);
+  }
+  async function talk() {
+    clearInterval(tick); const mine = ++run;
+    button(ICON.mic, "Einen Moment …", false, null);
+    if (!noMic) {
+      let s;
+      try { s = await openMic(); }
+      catch (e) {
+        if (mine !== run) return;
+        active = null; rest(); noMicB.hidden = false;
+        noMicB.onclick = () => { noMic = true; halt(); active = idle; noMicB.hidden = true; talk(); };
+        return tell("Das Mikrofon ist aus. Klick oben neben der Adresse auf das Symbol und erlaube das Mikrofon.", true);
+      }
+      if (mine !== run) { if (s !== mic) s.getTracks().forEach(t => t.stop()); return; }
+      mic = s;
+    }
+    if (!noMic) { level.hidden = false; rec = recorder(mic, $("i", level)); }
+    const talking = noMic ? "Sprich jetzt!" : "Sprich jetzt! Die Aufnahme läuft.";
+    tell(talking);
+    const wait = count(o.talk, true, finish);
+    button(ICON.stop, "Fertig", true, finish);
+    if (o.pause && (noMic || rec.canPause)) {
+      let paused = false; pauseB.hidden = false; pauseB.innerHTML = ICON.pause + "Pause";
+      pauseB.onclick = () => { paused = !paused; wait(paused); if (rec) paused ? rec.pause() : rec.resume(); pauseB.innerHTML = paused ? ICON.play + "Weiter" : ICON.pause + "Pause"; tell(paused ? "Pause. Denk nach und klick auf „Weiter“." : talking); };
+    }
+  }
+  async function finish() {
+    clearInterval(tick); main.disabled = true; pauseB.hidden = true; const mine = ++run, r = rec; rec = null;
+    if (r) r.stop();
+    const got = r ? await r.result : null;
+    if (mine !== run) { if (got) URL.revokeObjectURL(got.url); return; }
+    active = null; tried = !!got || !r; rest();
+    if (r && !got) return tell("Die Aufnahme ist leer. Versuch es noch einmal.", true);
+    tell(!got ? praise() + " Jetzt sieh das Beispiel an." : got.silent ? "Ich höre nichts. Ist das Mikrofon an?" : praise() + " Hör deine Aufnahme an.", got && got.silent);
+    o.onDone(got);
+  }
+  idle();
+}
+
+/* ---------- Pieces of a topic page ---------- */
+const mineHTML = (r, name) => `<div class="mine"><audio controls src="${r.url}"></audio><a class="btn" href="${r.url}" download="${esc(name.replace(/[\\/:*?"<>|…]+/g, "").trim())}.${/mp4|aac/.test(r.type) ? "m4a" : /ogg/.test(r.type) ? "ogg" : "webm"}">${ICON.save}Speichern</a></div>`;
+const exampleHTML = (key, text) => `<div class="example"><button class="say" data-say="${esc(key)}" data-text="${esc(text)}" aria-label="Beispiel anhören">${ICON.speak}</button><div>${esc(text)}</div></div>`;
+const wireSay = el => $$("[data-say]", el).forEach(b => b.onclick = () => { halt(); say(b.dataset.say, b.dataset.text); });
+/* The clip or device voice stops when a student plays a recording, and the other way round. */
+document.addEventListener("play", e => { if (e.target.matches("audio")) { const a = e.target; if (clip || (synth && synth.speaking) || active) { halt(); a.play().catch(() => {}); } $$("audio").forEach(x => { if (x !== a) x.pause(); }); } }, true);
+
+/* ---------- Topics ---------- */
+function home() {
+  document.title = "Sprechen – Wir üben Deutsch";
+  const done = finished.get({}), shown = LEVELS.includes(state.level) ? [state.level] : LEVELS;
+  const best = id => { const n = (done[id] || []).length; return n ? `<span class="best">✓ ${n} von 3 Teilen fertig</span>` : ""; };
+  $("#app").innerHTML = `
+    <div class="row" role="group" aria-label="Stufe">
+      ${LEVELS.map(l => `<button class="chip" data-l="${l}" aria-pressed="${state.level === l}">${l}</button>`).join("")}<button class="chip" data-l="" aria-pressed="${shown.length === LEVELS.length}">Alle Stufen</button>
+      <button class="linkish" id="g" style="margin-left:auto">${state.grammar ? "Grammatik verstecken" : "Grammatik zeigen"}</button>
+    </div>
+    ${shown.map(lv => `<h2 class="level-title">${lv}</h2><div class="grid">${SORTED.filter(t => t.level === lv).map(t => `
+      <a class="card" href="#${esc(t.id)}"><h3><span class="num">${number(t)}.</span>${esc(t.title)}</h3><p>${esc(t.intro || "")}</p>
+        ${state.grammar ? `<span class="row">${(t.grammar || []).map(g => `<span class="gtag">${esc(g)}</span>`).join("")}</span>` : ""}${best(t.id)}</a>`).join("")}</div>`).join("")}`;
+  $$("[data-l]").forEach(b => b.onclick = () => { state.level = b.dataset.l; save(); home(); });
+  $("#g").onclick = () => { state.grammar = !state.grammar; save(); home(); };
+}
+
+/* ---------- One topic ---------- */
+let leave = () => {};
+function topic(T) {
+  document.title = `${T.title} – Sprechen – Wir üben Deutsch`;
+  const time = TIMES[T.level], steps = [["react", "Hören und antworten"], ["picture", "Das Bild beschreiben"], ["talk", "Erzählen"], SEND.on && ["send", "Senden"]].filter(Boolean);
+  const head = i => `<div class="step-title"><span class="step-num">${i + 1}</span><h3>${steps[i][1]}</h3></div>`;
+  const safe = `<p class="safe">Sag nichts Privates, zum Beispiel keinen Nachnamen und keine Adresse. Du kannst alles erfinden!</p>`;
+  const bits = l => `<div class="bits">${l.map(x => `<span>${esc(x)}</span>`).join("")}</div>`;
+  const help = P => `<div class="help"><div><h4>Fragen</h4><ul>${P.help.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>So kannst du anfangen</h4>${bits(P.start)}</div>${P.words ? `<div><h4>Wörter</h4>${bits(P.words)}</div>` : ""}</div>`;
+  const timed = (P, id) => `${help(P)}<div data-stage="${id}"></div><div data-mine="${id}"></div>
+      <div data-example="${id}"></div>`;
+  const hint = `Du hast ${time.prepare} Sekunden Zeit zum Denken. Dann sprichst du bis zu ${time.talk} Sekunden.`;
+  $("#app").innerHTML = `
+    <button class="back" id="back">${ICON.back} Alle Themen</button>
+    <div class="lesson-head"><span class="level">${esc(T.level)}</span><h2 style="margin-top:8px"><span class="num">${number(T)}.</span>${esc(T.title)}</h2></div>
+    <nav class="row jump" aria-label="Schritte">${steps.map((s, i) => `<button class="chip" data-jump="${s[0]}">${i + 1}. ${s[1]}</button>`).join("")}</nav>
+    <section class="step" id="s-react">${head(0)}<p class="hint">Hör zu, denk nach und sprich. Du kannst es oft versuchen.</p><div id="react"></div></section>
+    <section class="step" id="s-picture">${head(1)}<p class="hint">${esc(T.picture.title)}: Was siehst du? Sprich über das Bild.</p>
+      <img class="picture" src="pictures/${esc(T.picture.file)}" alt="${esc(T.picture.title)}" width="800" height="500">${timed(T.picture, "picture")}</section>
+    <section class="step" id="s-talk">${head(2)}<p class="hint">Sprich frei. Bitte nicht ablesen!</p>
+      <p class="said">${esc(T.talk.title)}</p>${safe}${timed(T.talk, "talk")}</section>
+    ${SEND.on ? `<section class="step" id="s-send">${head(3)}<p class="hint">${SEND.hint} Hör deine Aufnahmen zuerst an.</p><div id="send-box"></div></section>` : ""}`;
+  $("#back").onclick = () => { location.hash = ""; };
+  $$("[data-jump]").forEach(b => b.onclick = () => $("#s-" + b.dataset.jump).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+  const recs = {};
+  let sending = null;
+  const keep = (k, r) => { if (recs[k]) URL.revokeObjectURL(recs[k].url); if (r) recs[k] = r; else delete recs[k]; if (sending) sending.draw(); };
+  leave = () => { sending = null; Object.keys(recs).forEach(k => keep(k, null)); leave = () => {}; };
+
+  /* 1. Hear and answer */
+  const P = T.react, R = $("#react"), spoken = new Set();
+  function ask(i) {
+    halt();
+    const q = P[i], key = `${T.id}-${i + 1}`;
+    R.innerHTML = `<p class="small muted" style="margin:0">${i + 1} von ${P.length}</p>
+      <p class="task">${TASK[q.type]}</p>${q.ctx ? `<p class="ctx">${esc(q.ctx)}</p>` : ""}
+      <p class="said${spoken.has(i) ? "" : " closed"}" id="said">${spoken.has(i) ? esc(q.say) : "Hör zuerst zu."}</p>
+      <div id="r-stage"></div><div id="r-mine"></div><div id="r-models"></div>
+      <div class="nav"><button class="btn" id="prev" ${i ? "" : "disabled"}>Zurück</button><button class="btn" id="next">${i < P.length - 1 ? "Weiter" : "Alle Antworten"}</button></div>`;
+    const show = () => { $("#said").textContent = q.say; $("#said").classList.remove("closed"); };
+    const after = () => {
+      $("#r-mine").innerHTML = recs[i] ? mineHTML(recs[i], `${T.title} ${i + 1}`) : "";
+      $("#r-models").innerHTML = `<p class="small muted" style="margin:12px 0 0">${q.models.length > 1 ? "Beispiele" : "Beispiel"}. Deine Antwort kann anders sein.</p>` + q.models.map((m, k) => exampleHTML(key + "ab"[k], m)).join("");
+      wireSay($("#r-models"));
+    };
+    stage($("#r-stage"), { think: time.think, talk: time.answer, first: "Hören", hint: `Klick auf „Hören“. Dann hast du ${time.think} Sekunden Zeit zum Denken.`,
+      hear: cb => say(key, q.say, ok => { show(); cb(ok); }),
+      onDone: r => { keep(i, r); spoken.add(i); after(); if (spoken.size === P.length) markDone(T.id, 1); } });
+    if (spoken.has(i)) after();
+    $("#prev").onclick = () => ask(i - 1);
+    $("#next").onclick = () => i < P.length - 1 ? ask(i + 1) : all();
+  }
+  function all() {
+    halt();
+    R.innerHTML = `<p class="task">${spoken.size === P.length ? praise() + " Du bist fertig." : `Du hast ${spoken.size} von ${P.length} Antworten.`}</p>
+      <ul class="answers">${P.map((q, i) => `<li>${i + 1}. ${esc(q.say)}${recs[i] ? mineHTML(recs[i], `${T.title} ${i + 1}`) : `<div class="small muted">keine Aufnahme</div>`}</li>`).join("")}</ul>
+      <div class="nav"><button class="btn" id="again">Noch einmal von vorn</button></div>`;
+    $("#again").onclick = () => ask(0);
+  }
+  ask(0);
+
+  /* 2 and 3. Picture and talk */
+  [["picture", "bild", 2], ["talk", "thema", 3]].forEach(([id, suffix, n]) => {
+    const X = T[id];
+    stage($(`[data-stage="${id}"]`), { think: time.prepare, talk: time.talk, pause: time.pause, first: "Start", hint, onDone: r => {
+      keep(id, r); markDone(T.id, n);
+      $(`[data-mine="${id}"]`).innerHTML = r ? mineHTML(r, X.title) : "";
+      const ex = $(`[data-example="${id}"]`);
+      ex.innerHTML = `<p class="small muted" style="margin:12px 0 0">Beispiel. Dein Text kann anders sein.</p>` + exampleHTML(`${T.id}-${suffix}`, X.example);
+      wireSay(ex);
+    } });
+  });
+  if (SEND.on) sending = wireSend(T, recs);
+}
+
+/* 4. Send (send.js): all recordings of this topic. recs has the answers under 0, 1, 2 … and "picture" and "talk". */
+function wireSend(T, recs) {
+  const list = () => [...T.react.map((q, i) => [recs[i], q.say]), [recs.picture, "Bild: " + T.picture.title], [recs.talk, "Thema: " + T.talk.title]].filter(x => x[0] && x[0].data);
+  const count = n => n && `${n} ${n === 1 ? "Aufnahme" : "Aufnahmen"}`;
+  return SEND.wire($("#send-box"), {
+    site: "sprechen", title: T.title, level: T.level, stays: "Deine Aufnahmen bleiben hier, bis du das Thema verlässt.",
+    done: () => [["Antworten", count(T.react.filter((q, i) => recs[i]).length)], ["Bild", count(recs.picture ? 1 : 0)], ["Thema", count(recs.talk ? 1 : 0)]],
+    buttons: [{ kind: "recordings", text: "Aufnahmen senden", check: () => list().length ? "" : "Mach zuerst eine Aufnahme.",
+      data: () => Object.assign({ n: list().length }, ...list().map(([r, label], k) => ({ ["q" + (k + 1)]: label, ["t" + (k + 1)]: r.type, ["a" + (k + 1)]: r.data }))) }]
+  });
+}
+
+/* The list Themen A–Z. It always shows every topic, also when a level is chosen. */
+const wide = matchMedia("(min-width: 1000px)");
+$("#toc-list").innerHTML = SORTED.map(t => `<li><a href="#${esc(t.id)}"><span class="tnum">${number(t)}</span><span>${esc(t.title)}</span><span class="tlevel">${esc(t.level)}</span></a></li>`).join("");
+wide.addEventListener("change", () => { $("#toc").open = wide.matches; });
+function route() {
+  halt(); leave(); releaseMic();
+  const T = TOPICS.find(t => t.id === decodeURIComponent(location.hash.slice(1)));
+  document.body.classList.toggle("in-lesson", !!T);
+  $("#toc").open = wide.matches;
+  T ? topic(T) : home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("pagehide", releaseMic);
+route();
+</script>
+</body>
+</html>
