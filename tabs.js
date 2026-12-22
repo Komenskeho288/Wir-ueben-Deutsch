@@ -7,6 +7,7 @@
     { name: "Grammatik", folder: "Grammar" },
     { name: "Lesen", folder: "Reading" },
     { name: "Hören", folder: "Listening" },
+    { name: "Sprechen", folder: "Speaking" },
     { name: "Spiele", folder: "Playtime" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
