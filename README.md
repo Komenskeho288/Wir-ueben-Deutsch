@@ -87,20 +87,24 @@ Add a file such as `Grammar/lang/en.js`, with the German sentence first:
 Then add `{ code: "en", own: "English" }` to `LANGS` in `Grammar/app.js`. The language menu appears by itself. A sentence that is not in the file stays in Czech.
 
 ## Spiele: the games
-Students choose one or more levels, then a game. Three of the games can also use just one topic.
+Students choose one or more levels, then a game. Some of the games can also use just one topic.
 
 - **Paare finden** – turn over cards and find the word and its picture (or a short German clue).
 - **Wer oder was bin ich?** – riddles. Students answer aloud, choose from four pictures, or show the answer.
 - **Pusteblume** – guess a word letter by letter. Each wrong letter blows a seed away.
+- **Wortsuche** – find the words in a square of letters. At A0 the words go only across and down.
+- **Was passt nicht?** – four words; one belongs to another topic.
+- **Fang den Biber!** – tap only the beavers whose word fits the topic, for 45 seconds.
 - **Buchstabieren** – the device's German voice says letters, numbers or a spelled word; students type.
 - **der, die, das** – choose articles for 60 seconds. The record stays on that device only.
 - **Dreh die Karte um!** – funny questions to answer aloud, with an example answer on the back.
 
 The words come from `Vocabulary/words.js`. To change the rest, edit these files in `Playtime`:
 
-- `clues.js` – the picture or German clue for a word: `Hund = 🐶`, `Lohn = Das Geld für deine Arbeit.` A word without a line is left out of Paare finden and Pusteblume.
+- `clues.js` – the picture or German clue for a word: `Hund = 🐶`, `Lohn = Das Geld für deine Arbeit.` A word without a line is left out of Paare finden, Pusteblume and Wortsuche.
 - `riddles.js` – the riddles for each level.
 - `cards.js` – the question cards for each level.
+- `groups.js` – the word groups for Was passt nicht? and Fang den Biber!
 
 Pictures are drawn from `Playtime/img`, so they look the same on every device. An emoji that is not used yet needs its drawing there, from [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
 
