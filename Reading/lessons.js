@@ -9,6 +9,7 @@
    words       "der Bruder"                    = the meaning comes from the Vocabulary tab, in the student's language
                ["der Schulhof", "Erklärung"]   = the meaning is a short German explanation
    gaps        "Das [ist](sein) Emil."         = [right answer](clue). Two right answers: [mag/liebt](mögen)
+   speaker     "w" (woman) or "m" (man): the voice that reads first. You can leave it out: then it is "w".
    writing     the writing task
    starters    beginnings of sentences that help with writing (you can leave them out) */
 const LESSONS = [
@@ -710,6 +711,7 @@ Lotte geht zurück nach Hause. Dort schläft sie bis zum Mittag.`,
 {
   id: "zimmer",
   level: "A1",
+  speaker: "m",
   title: "Mein Zimmer",
   headline: "Wo ist mein Handy?",
   pic: "🛏️",
