@@ -17,5 +17,10 @@
    ===================================================================== */
 
 var TEACHERS = [
+  { code: "VAN", sendTo: "https://script.google.com/a/macros/komenskeho288.cz/s/AKfycbwsbWqqODQvZJNq-1Frb-5Y2IwvOkeM04uM9Wc6tP6P2197CoKdWt8sOVPMKiZuCmbLcQ/exec" },
+  { code: "RICH", sendTo: "https://script.google.com/a/macros/komenskeho288.cz/s/AKfycbwsbWqqODQvZJNq-1Frb-5Y2IwvOkeM04uM9Wc6tP6P2197CoKdWt8sOVPMKiZuCmbLcQ/exec" },
+  { code: "HOR", sendTo: "https://script.google.com/a/macros/komenskeho288.cz/s/AKfycbwsbWqqODQvZJNq-1Frb-5Y2IwvOkeM04uM9Wc6tP6P2197CoKdWt8sOVPMKiZuCmbLcQ/exec" },
+  { code: "KOS", sendTo: "https://script.google.com/a/macros/komenskeho288.cz/s/AKfycbwsbWqqODQvZJNq-1Frb-5Y2IwvOkeM04uM9Wc6tP6P2197CoKdWt8sOVPMKiZuCmbLcQ/exec" },
+  { code: "HER", sendTo: "https://script.google.com/a/macros/komenskeho288.cz/s/AKfycbwsbWqqODQvZJNq-1Frb-5Y2IwvOkeM04uM9Wc6tP6P2197CoKdWt8sOVPMKiZuCmbLcQ/exec" },
   // { code: "NOV", sendTo: "https://script.google.com/macros/s/PASTE-YOUR-ID-HERE/exec" },
 ];
