@@ -72,6 +72,32 @@ footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .card .best { color: var(--good); font-weight: 500; font-size: 0.85rem; }
 
+/* Topics A to Z: on wide screens a list on the left, on phones a fold-out box above the page */
+.toc-side { padding-top: 12px; }
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
+.toc summary { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; list-style: none; cursor: pointer; padding: 8px 0; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: " ▾"; color: var(--muted); }
+.toc[open] summary::after { content: " ▴"; }
+.toc ol { list-style: none; margin: 4px 0 0; padding: 0 0 8px; font-size: 0.9rem; max-height: 60vh; overflow-y: auto; }
+.toc a { display: flex; gap: 6px; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.toc a:hover { background: var(--accent-soft); }
+.toc .num { flex: none; width: 1.7em; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.toc .lv { margin-left: auto; padding-left: 6px; color: var(--muted); font-size: 0.8rem; }
+.toc a[aria-current="page"], .toc a[aria-current="page"] span { background: var(--accent); color: var(--surface); }
+.shell > .toc-side { max-width: 952px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 1000px) {
+  body:not(.in-text) .shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 282px minmax(0, 1fr); }
+  body:not(.in-text) .shell .wrap { width: 100%; }
+  body:not(.in-text) .site-head .wrap { max-width: 1240px; padding-inline: 24px; }
+  body.in-text .toc-side { display: none; }
+  .shell > .toc-side { position: sticky; top: 0; align-self: start; width: 100%; max-height: 100vh; overflow-y: auto; padding-block: 24px; padding-right: 0; }
+  .toc { background: none; border: 0; padding: 0 0 0 8px; }
+  .toc ol { max-height: none; }
+  .toc summary { pointer-events: none; }
+  .toc summary::after, .toc[open] summary::after { content: ""; }
+}
+
 /* One text */
 .back { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
 .lesson-head { display: grid; gap: 8px; margin-bottom: 18px; }
@@ -159,9 +185,12 @@ body.docked { padding-top: 40vh; }
   <h1 class="brand">Lesen</h1>
   <p class="tagline">Hier liest du kurze Texte auf Deutsch.</p>
 </div></header>
+<div class="shell">
+<aside class="toc-side"><details class="toc" id="toc"><summary>Themen A–Z</summary><ol id="toc-list"></ol></details></aside>
 <div class="wrap">
   <main id="app"></main>
   <footer>Alle Texte und Übungen sind für diese Seite geschrieben. Die Stimme kommt von deinem Gerät. Deine Ergebnisse bleiben auf diesem Gerät. <a href="sources.html">Quellen</a></footer>
+</div>
 </div>
 
 <!-- The texts live in lessons.js. Edit that file to add or change texts. -->
@@ -196,9 +225,19 @@ const PRAISE = ["Super!", "Toll!", "Klasse!", "Sehr gut!", "Perfekt!", "Wunderba
 const result = (ok, total) => `${ok} von ${total} richtig.` + (ok === total ? " " + PRAISE[Math.floor(Math.random() * PRAISE.length)] : "");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ---------- Texts: topics A to Z in each level, numbered ---------- */
+/* ---------- Texts: topics A to Z. Each topic has one number, the same in the list, on its card and above its text ---------- */
 const LEVELS = ["A0", "A1", "A2"].map(name => ({ name, texts: LESSONS.filter(l => l.level === name).sort((a, b) => a.title.localeCompare(b.title, "de")) })).filter(l => l.texts.length);
-LEVELS.forEach(l => l.texts.forEach((t, i) => { t.no = i + 1; }));
+const TOPICS = LESSONS.slice().sort((a, b) => a.title.localeCompare(b.title, "de"));
+TOPICS.forEach((t, i) => { t.no = i + 1; });
+
+/* ---------- The list of topics (Themen A–Z) ---------- */
+const wide = window.matchMedia("(min-width: 1000px)");
+function drawTopics(current) {
+  $("#toc-list").innerHTML = TOPICS.map(t => `<li><a href="#${t.id}"${t === current ? ' aria-current="page"' : ""}><span class="num">${t.no}</span><span>${esc(t.title)}</span><span class="lv">${t.level}</span></a></li>`).join("");
+  $("#toc").open = wide.matches;
+}
+$("#toc-list").onclick = e => { if (e.target.closest("a") && !wide.matches) $("#toc").open = false; };
+wide.addEventListener("change", e => { $("#toc").open = e.matches; });
 
 /* Words are split at spaces. A sentence ends with . ! ? or … when the next word starts with a capital letter, a number or a quote mark. */
 function parseText(text) {
@@ -540,6 +579,7 @@ function wireWriting(L) {
 function route() {
   const L = LESSONS.find(l => l.id === location.hash.slice(1));
   L ? showText(L) : (showList(), window.scrollTo(0, 0));
+  drawTopics(L);
 }
 window.addEventListener("hashchange", route);
 route();
