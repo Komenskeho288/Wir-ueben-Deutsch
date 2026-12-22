@@ -3,6 +3,7 @@
 (function () {
   const TABS = [
     { name: "Wortschatz", folder: "Vocabulary" },
+    { name: "Lesen", folder: "Reading" },
     { name: "Spiele", folder: "Playtime" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
