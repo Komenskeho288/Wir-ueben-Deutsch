@@ -6,6 +6,14 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
+/* Random order, but what this game has not shown yet comes first, so a new round brings new words. */
+const SEEN = {};
+const seen = (game, x) => (SEEN[game] = SEEN[game] || new Set()).add(x);
+function fresh(game, list) {
+  const old = SEEN[game] || new Set();
+  if (list.every(x => old.has(x))) list.forEach(x => old.delete(x));
+  return [...shuffle(list.filter(x => !old.has(x))), ...shuffle(list.filter(x => old.has(x)))];
+}
 /* Saved names start with de-, because the English sites use the same web address. */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -146,9 +154,9 @@ const withPlural = w => w.full + (w.plural ? ", " + w.plural : "");
 /* =================== Paare finden =================== */
 function memory() {
   const pairs = [], used = new Set();
-  for (const w of shuffle(pool().filter(w => w.clue))) {
+  for (const w of fresh("memory", pool().filter(w => w.clue))) {
     if (used.has(w.clue)) continue;               // never the same picture twice
-    used.add(w.clue); pairs.push(w);
+    used.add(w.clue); pairs.push(w); seen("memory", w);
     if (pairs.length === 6) break;
   }
   if (pairs.length < 3) return tooFew();
@@ -189,7 +197,9 @@ function memory() {
 /* =================== Wer oder was bin ich? =================== */
 function riddle() {
   const all = fromLevels(RIDDLES);
-  const board = shuffle(all).slice(0, 12).map(([answer, pic, text], i) => ({ answer, pic, text, l: "ABCDEFGHIJKL"[i], c: COLOURS[i % COLOURS.length], done: false }));
+  const chosen = fresh("riddle", all).slice(0, 12);
+  chosen.forEach(x => seen("riddle", x));
+  const board = shuffle(chosen).map(([answer, pic, text], i) => ({ answer, pic, text, l: "ABCDEFGHIJKL"[i], c: COLOURS[i % COLOURS.length], done: false }));
   function overview() {
     keys = null;
     const left = board.filter(r => !r.done).length;
@@ -245,7 +255,8 @@ function hunt() {
   const isL = c => /[a-zäöüß]/i.test(c);
   const words = pool().filter(w => w.clue && w.word.length > 2 && w.word.length < 20);
   if (!words.length) return tooFew();
-  const w = pick(words), need = new Set([...w.word.toLowerCase()].filter(isL)), tried = new Set();
+  const w = fresh("hunt", words)[0], need = new Set([...w.word.toLowerCase()].filter(isL)), tried = new Set();
+  seen("hunt", w);
   let gone = 0, over = false;
   const lvl = LEVELS.find(l => l.id === w.lvl).title;
   $("#stage").innerHTML = headHTML(`<h2>Pusteblume</h2>`, `<button class="btn ghost" id="tip">Tipp</button><button class="btn ghost" data-new>Neues Wort</button>`) +
@@ -286,7 +297,7 @@ function hunt() {
 /* =================== Wortsuche: find the words in a square of letters =================== */
 function search() {
   const N = 10, up = w => w.word.replace(/ß/g, "ẞ").toUpperCase().replace(/ẞ/g, "ß");
-  const words = shuffle(pool().filter(w => w.clue && /^[a-zäöüß]{3,9}$/i.test(w.word)));
+  const words = fresh("search", pool().filter(w => w.clue && /^[a-zäöüß]{3,9}$/i.test(w.word)));
   const steps = state.levels.some(l => l !== "a0") ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0]];   // A0: only across and down
   const grid = Array.from({ length: N }, () => Array(N).fill("")), hidden = [];
   for (const w of words) {
@@ -298,6 +309,7 @@ function search() {
       const at = [...t].map((ch, i) => [r + dr * i, c + dc * i, ch]);
       if (at.some(([y, x, ch]) => grid[y][x] && grid[y][x] !== ch)) continue;
       at.forEach(([y, x, ch]) => { grid[y][x] = ch; });
+      seen("search", w);
       hidden.push({ w, t, cells: at.map(([y, x]) => y * N + x), found: false });
       break;
     }
@@ -431,7 +443,7 @@ function spell() {
   const MODES = [["letters", "Buchstaben"], ["numbers", "Zahlen"], ["words", "Wörter"]];
   const ROUNDS = 10;
   let n = 0, points = 0, cur;
-  const list = shuffle(pool0().filter(w => /^[a-zäöüß]{3,9}$/i.test(w.word)));
+  const list = fresh("spell", pool0().filter(w => /^[a-zäöüß]{3,9}$/i.test(w.word)));
   let bag = [];
   function pool0() { return WORDS.filter(w => state.levels.includes(w.lvl) && w.clue); }
   function make() {
@@ -439,7 +451,7 @@ function spell() {
       const [a, b] = NUMBERS[pick(state.levels)], v = String(a + Math.floor(Math.random() * (b - a + 1)));
       return cur && cur.answer === v ? make() : { answer: v, say: [v] };
     }
-    if (state.sb === "words") { const w = list[n % list.length]; return { answer: w.word, w, say: [...w.word].map(letterName) }; }
+    if (state.sb === "words") { const w = list[n % list.length]; seen("spell", w); return { answer: w.word, w, say: [...w.word].map(letterName) }; }
     if (!bag.length) bag = shuffle([..."abcdefghijklmnopqrstuvwxyzäöüß"]);
     const c = bag.pop();
     return { answer: c, say: [letterName(c)] };
@@ -494,7 +506,7 @@ function spell() {
 const TWO_ARTICLES = ["Kaugummi", "Bonbon", "Link", "App", "Poster"];   // dictionaries allow two articles here
 function article() {
   const SECS = 60;
-  const words = shuffle(pool().filter(w => w.art && !w.onlyPl && !TWO_ARTICLES.includes(w.word)));
+  const words = fresh("article", pool().filter(w => w.art && !w.onlyPl && !TWO_ARTICLES.includes(w.word)));
   if (words.length < 6) return tooFew();
   const key = "de-spiele-rekord", id = state.levels.join("+") + (state.topic ? "|" + state.topic : "");
   const best = store.get(key, {})[id] || 0;
@@ -504,7 +516,7 @@ function article() {
     `<div class="noun" id="noun"><p style="margin:0">Du hast 60 Sekunden. Wähle den Artikel.</p><button class="btn" data-go>Start</button>${best ? `<span class="muted small">Rekord auf diesem Gerät: ${best}</span>` : ""}</div>
      <div class="arts">${["der", "die", "das"].map(a => `<button class="${a}" data-a="${a}" disabled>${a}</button>`).join("")}</div>
      <div id="end"></div>`;
-  function show() { const w = words[i % words.length]; $("#noun").className = "noun"; $("#noun").innerHTML = `${isPic(w.clue) ? img(w.clue) : ""}<div class="w">${esc(w.word)}</div>`; }
+  function show() { const w = words[i % words.length]; seen("article", w); $("#noun").className = "noun"; $("#noun").innerHTML = `${isPic(w.clue) ? img(w.clue) : ""}<div class="w">${esc(w.word)}</div>`; }
   function answer(a) {
     if (!on || wait) return;
     const w = words[i % words.length], ok = a === w.art;
@@ -532,7 +544,7 @@ function article() {
 
 /* =================== Dreh die Karte um! =================== */
 function cards() {
-  let order = fromLevels(CARDS), pos = 0;
+  let order = shuffle(fromLevels(CARDS)), pos = 0;
   const one = state.view === "one", bold = t => esc(t).replace(/\*(.+?)\*/g, "<b>$1</b>");
   $("#stage").innerHTML = headHTML(`<h2>Dreh die Karte um!</h2>`, `<button class="chip" data-v="all" aria-pressed="${!one}">Alle Karten</button><button class="chip" data-v="one" aria-pressed="${one}">Eine Karte</button><button class="btn ghost" id="mix">Mischen</button>`) +
     `<p style="margin:0 0 14px">Lies die Frage und antworte. Dreh dann die Karte um. Dort steht ein Beispiel.</p><div id="deck"></div>`;
