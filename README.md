@@ -6,9 +6,9 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
 - `eu-logo-cs.jpg` – the EU logo in that note
 - `Vocabulary` – the Wortschatz part
-- `Listening` – the Hören part
-- `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 - `Grammar` – the Grammatik part
+- `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
+- `Listening` – the Hören part
 - `Playtime` – the Spiele part
 
 ## Wortschatz: the exercises
