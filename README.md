@@ -4,8 +4,9 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 
 - `index.html` – the start page
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
-- `eu-logo-en.jpg` – the EU logo in that note
+- `eu-logo-cs.jpg` – the EU logo in that note
 - `Vocabulary` – the Wortschatz part
+- `Listening` – the Hören part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 - `Playtime` – the Spiele part
 
@@ -49,6 +50,13 @@ A word with no line is left out when that language is chosen, so add new words t
 The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
 
 The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
+
+## Hören: the texts
+Each text has five steps: listen, quiz, finish the sentence, dictation, and the text itself. The text stays closed until the dictation has been checked once. Best scores are saved on the student's device only.
+
+All texts, questions and dictations are in `Listening/lessons.js`. The top of that file explains every line. The recordings are in `Listening/audio`: `w` is the female voice, `m` the male one. If you change a text, its recording no longer fits, so the page reads it with the device's own German voice until a new recording is made. Please don't edit `recordings.js`.
+
+How typed answers are checked: `ä`, `ö`, `ü` and `ß` count, and `ae`, `oe`, `ue` and `ss` are accepted. A missing capital letter is "Fast richtig!" in single answers and yellow in the dictation, and the student keeps the point. Points and commas do not count.
 
 ## Spiele: the games
 Students choose one or more levels, then a game. Three of the games can also use just one topic.
