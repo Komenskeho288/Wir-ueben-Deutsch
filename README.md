@@ -4,7 +4,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 
 - `index.html` – the start page
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
-- `eu-logo-en.jpg` – the EU logo in that note
+- `eu-logo-cs.jpg` – the EU logo in that note
 - `Vocabulary` – the Wortschatz part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 
