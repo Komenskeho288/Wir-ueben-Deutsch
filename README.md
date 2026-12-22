@@ -5,6 +5,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `index.html` – the start page: a puzzle with five parts that changes places on every visit. To open a part that says "kommt bald", add its `href` in this file. Spiele is only in the bar at the top
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
 - `eu-logo-cs.jpg` – the EU logo in that note
+- `send.js`, `teachers.js`, `send-to-teacher` – the step "Senden", where students send their work to their teacher. It is switched off while the list in `teachers.js` is empty. See `SEND-TO-TEACHER.md`
 - `Vocabulary` – the Wortschatz part
 - `Grammar` – the Grammatik part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
