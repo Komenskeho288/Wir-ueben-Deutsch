@@ -5,6 +5,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `index.html` – the start page
 - `tabs.js` – the bar at the top of every page
 - `Vocabulary` – the Wortschatz part
+- `Playtime` – the Spiele part
 
 ## Wortschatz: the exercises
 Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
@@ -46,6 +47,24 @@ A word with no line is left out when that language is chosen, so add new words t
 The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
 
 The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
+
+## Spiele: the games
+Students choose one or more levels, then a game. Three of the games can also use just one topic.
+
+- **Paare finden** – turn over cards and find the word and its picture (or a short German clue).
+- **Wer oder was bin ich?** – riddles. Students answer aloud, choose from four pictures, or show the answer.
+- **Pusteblume** – guess a word letter by letter. Each wrong letter blows a seed away.
+- **Buchstabieren** – the device's German voice says letters, numbers or a spelled word; students type.
+- **der, die, das** – choose articles for 60 seconds. The record stays on that device only.
+- **Dreh die Karte um!** – funny questions to answer aloud, with an example answer on the back.
+
+The words come from `Vocabulary/words.js`. To change the rest, edit these files in `Playtime`:
+
+- `clues.js` – the picture or German clue for a word: `Hund = 🐶`, `Lohn = Das Geld für deine Arbeit.` A word without a line is left out of Paare finden and Pusteblume.
+- `riddles.js` – the riddles for each level.
+- `cards.js` – the question cards for each level.
+
+Pictures are drawn from `Playtime/img`, so they look the same on every device. An emoji that is not used yet needs its drawing there, from [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
 
 ## Publishing (once)
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/

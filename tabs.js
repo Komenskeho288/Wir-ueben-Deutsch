@@ -2,7 +2,8 @@
    To add a part of the site when it is ready: add one line to TABS. */
 (function () {
   const TABS = [
-    { name: "Wortschatz", folder: "Vocabulary" }
+    { name: "Wortschatz", folder: "Vocabulary" },
+    { name: "Spiele", folder: "Playtime" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
