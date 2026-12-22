@@ -9,9 +9,14 @@
    change: Deploy → Manage deployments → ✏️ → Version: New version → Deploy.
    ===================================================================== */
 
+/**
+ * The next line limits this script to the one Sheet it belongs to. It can't open your other files.
+ * @OnlyCurrentDoc
+ */
+
 /* ---------- SETTINGS ---------- */
 
-// Your own teacher code. Work sent with it goes to your email, your Drive and this Sheet.
+// Your own teacher code. Work sent with it goes to your email and this Sheet.
 const MY_CODE = "VAN";
 
 // Your colleagues: "CODE": "school email", one line each, with a comma at the end.
@@ -21,11 +26,22 @@ const COLLEAGUES = {
   // "NOV": "novakova@example.cz",
 };
 
-const SEND_ME_EMAILS = true;      // false = no emails to you, only the Sheet and Drive
+const SEND_ME_EMAILS = true;      // false = no emails to you for Lesen and Hören, only rows in the Sheet
 const KEEP_COPY = true;           // true = this Sheet also lists what your colleagues received (tab "Kollegium")
-const DELETE_RECORDINGS = true;   // true = on 1 July all voice recordings in your Drive go to the bin
 
 /* ---------- Nothing to change below this line ---------- */
+
+/* TEST: choose "test" at the top of the editor and click Run. Google asks for permission the first time.
+   Then you get two sample emails, and the Sheet gets sample rows, which you can delete. */
+let testing = false;
+function test() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);   // asks for permission again if a box was left empty
+  testing = true;   // a problem stops the test with a red message
+  const who = { code: MY_CODE, name: "Test Schüler", cls: "8.A", level: "A1" };
+  doPost({ parameter: Object.assign({ site: "lesen", kind: "work", title: "Meine Familie", text: "Das ist ein Test.\nIch habe einen Bruder.", scores: '[["Fragen",1,2]]',
+    detail: '{"parts":[["Fragen",[["Wie heißt der Hund?","Bruno","Bruno",true],["Wie alt ist Lotte?","zwölf","dreizehn",false]]]]}' }, who) });
+  doPost({ parameter: Object.assign({ site: "hoeren", kind: "results", title: "Mein Zimmer", scores: '[["Quiz",4,5],["Diktat",30,40]]', detail: "{}" }, who) });
+}
 
 const SITE = "Wir üben Deutsch";
 const PARTS = {
@@ -51,6 +67,7 @@ function doPost(e) {
   try {
     return p.site === "sprechen" ? saveRecordings(w, p) : saveWork(w, p);
   } catch (err) {
+    if (testing) throw err;
     console.error(err);
     return page("Nicht gesendet", "Es gibt ein Problem. Sag es bitte deiner Lehrerin oder deinem Lehrer und versuch es später noch einmal.");
   }
@@ -88,79 +105,54 @@ function saveWork(w, p) {
       w.tries = rows.filter(r => [r[0], r[1], r[3], r[4]].join("|").toLowerCase() === key).length + 1;
       add(sh, [new Date(), w.name, w.cls, w.account, w.title, w.level, w.tries].concat(points, [w.percent]));
     }
-    // The work is safe in the Sheet now, so a problem with Drive or email doesn't stop anything.
-    try { mail(w, what); } catch (err) { console.error(err); }
+    // The work is safe in the Sheet now, so a problem with the email doesn't stop anything.
+    if (SEND_ME_EMAILS) { try { mail(w, what); } catch (err) { if (testing) throw err; console.error(err); } }
   }
   return thanks(w);
 }
 
-// Makes a Google Doc with the work and sends it as a PDF and a Word file. Yours is also kept in your Drive.
+// The work is in the email itself, and also attached as a PDF and as a file for Word.
 function mail(w, what) {
-  const file = fileName([w.name, w.cls, w.title + " " + w.level, w.part.name + " " + what].join(", "));
-  const doc = DocumentApp.create(file), id = doc.getId();
-  try {
-    writeDoc(doc.getBody(), w);
-    doc.saveAndClose();
-    const pdf = DriveApp.getFileById(id).getAs("application/pdf").setName(file + ".pdf");
-    if (!w.mine || SEND_ME_EMAILS) {
-      const word = UrlFetchApp.fetch("https://docs.google.com/document/d/" + id + "/export?format=docx", { headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() } }).getBlob().setName(file + ".docx");
-      email(w, what, (w.percent === "" ? "" : "Ergebnis: " + w.percent + " %\n") + "\nDie Arbeit ist als PDF und als Word-Datei dabei.", [pdf, word]);
-    }
-    if (w.mine) { DriveApp.getFileById(id).moveTo(folder("Arbeiten", w.cls)); return; }
-  } catch (err) {
-    DriveApp.getFileById(id).setTrashed(true);
-    throw err;
-  }
-  DriveApp.getFileById(id).setTrashed(true);
+  const file = fileName([w.name, w.cls, w.title + " " + w.level, w.part.name + " " + what].join(", ")), work = workHtml(w);
+  const whole = '<html><head><meta charset="utf-8"></head><body>' + work + "</body></html>";
+  const pdf = Utilities.newBlob(whole, "text/html", file + ".html").getAs("application/pdf").setName(file + ".pdf");
+  const word = Utilities.newBlob(whole, "application/msword", file + ".doc");
+  email(w, what, w.percent === "" ? "" : "Ergebnis: " + w.percent + " %", work, [pdf, word]);
 }
 
-function writeDoc(body, w) {
-  const GREEN = "#1e7b34", RED = "#c62828", ORANGE = "#8a5a00", H = DocumentApp.ParagraphHeading;
-  const title = t => body.appendParagraph(t).setHeading(H.HEADING2);
-  // One line: black text, then coloured text.
-  const answer = (label, text, color) => {
-    const t = body.appendParagraph(label + text).editAsText();
-    if (text) t.setForegroundColor(label.length, label.length + text.length - 1, color);
-  };
-  body.getParagraphs()[0].setText(w.name + " (" + w.cls + ")").setHeading(H.HEADING1);
-  body.appendParagraph([SITE, w.part.name, w.title + " " + w.level, now("d. M. yyyy, H:mm")].join("  ·  "));
+function workHtml(w) {
+  const GREEN = "#1e7b34", RED = "#c62828", ORANGE = "#8a5a00";
+  const p = (html, style) => '<p style="margin:4px 0;' + (style || "") + '">' + html + "</p>", title = t => '<h2 style="font-size:17px;margin:20px 0 6px">' + esc(t) + "</h2>";
+  const colored = (text, color, more) => '<span style="color:' + color + ";" + (more || "") + '">' + esc(text) + "</span>";
   const rows = [];
   if (w.account) rows.push(["Schulkonto", w.account]);
   w.scores.forEach((s, i) => { if (s) rows.push([w.part.scores[i], s[0] + " von " + s[1]]); });
   if (w.percent !== "") rows.push(["Ergebnis", w.percent + " %"]);
   if (w.tries) rows.push(["Versuch", w.tries + "."]);
-  if (rows.length) body.appendTable(rows);
-
+  let html = '<h1 style="font-size:22px;margin:0 0 6px">' + esc(w.name + " (" + w.cls + ")") + "</h1>" + p(esc([SITE, w.part.name, w.title + " " + w.level, now("d. M. yyyy, H:mm")].join("  ·  "))) +
+    '<table style="border-collapse:collapse;margin:10px 0">' + rows.map(r => r.map(x => '<td style="border:1px solid #bbb;padding:4px 10px">' + esc(x) + "</td>").join("")).map(r => "<tr>" + r + "</tr>").join("") + "</table>";
   if (w.text) {
-    title(w.part.work + " (" + countWords(w.text) + " Wörter)");
+    html += title(w.part.work + " (" + countWords(w.text) + " Wörter)");
     const marks = Array.isArray(w.detail.marks) ? w.detail.marks.slice(0, 3000) : null;
     if (marks) {
-      // The dictation: red and crossed out = wrong, [red] = missing, orange = a capital letter is missing.
-      const words = marks.map(m => m[1] === "miss" ? "[" + m[0] + "]" : String(m[0])), t = body.appendParagraph(words.join(" ")).editAsText();
-      let at = 0;
-      marks.forEach((m, i) => {
-        const end = at + words[i].length - 1;
-        if (m[1] !== "ok" && end >= at) { t.setForegroundColor(at, end, m[1] === "near" ? ORANGE : RED); if (m[1] === "bad") t.setStrikethrough(at, end, true); }
-        at = end + 2;
-      });
-      body.appendParagraph("Rot und durchgestrichen = falsch. [Rot] = Das Wort fehlt. Orange = Der große Buchstabe fehlt.").editAsText().setItalic(true).setFontSize(9);
-    } else w.text.split(/\r?\n/).forEach(l => body.appendParagraph(l).setLineSpacing(1.5));
+      html += p(marks.map(m => m[1] === "miss" ? colored("[" + m[0] + "]", RED) : m[1] === "bad" ? colored(m[0], RED, "text-decoration:line-through") : m[1] === "near" ? colored(m[0], ORANGE) : esc(m[0])).join(" "), "line-height:1.8") +
+        p("Rot und durchgestrichen = falsch. [Rot] = Das Wort fehlt. Orange = Der große Buchstabe fehlt.", "font-size:12px;font-style:italic");
+    } else html += w.text.split(/\r?\n/).map(l => p(esc(l) || "&nbsp;", "line-height:1.6")).join("");
   }
   (Array.isArray(w.detail.parts) ? w.detail.parts.slice(0, 5) : []).forEach(part => {
-    title(part[0] + ": erster Versuch");
+    html += title(part[0] + ": erster Versuch");
     part[1].slice(0, 60).forEach((r, i) => {
-      if (r[0]) body.appendParagraph((i + 1) + ". " + r[0]);
-      answer(r[0] ? "    " : (i + 1) + ". ", (r[1] || "(leer)") + (r[3] ? "  ✓" : "  ✗   (richtig: " + r[2] + ")"), r[3] ? GREEN : RED);
+      const answer = colored((r[1] || "(leer)") + (r[3] ? "  ✓" : "  ✗  (richtig: " + r[2] + ")"), r[3] ? GREEN : RED);
+      html += r[0] ? p((i + 1) + ". " + esc(r[0])) + p(answer, "padding-left:20px") : p((i + 1) + ". " + answer);
     });
   });
-  title("Kommentar");
-  body.appendParagraph("");
+  return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#15203a">' + html + title("Kommentar") + p("&nbsp;") + "</div>";
 }
 
 /* ---------- Sprechen ---------- */
 
 function saveRecordings(w, p) {
-  const n = Math.min(Number(p.n) || 0, 20), files = [], labels = [], stamp = now("yyyy-MM-dd HH.mm");
+  const n = Math.min(Number(p.n) || 0, 20), files = [], labels = [];
   for (let k = 1; k <= n; k++) {
     if (!p["a" + k]) continue;
     const type = String(p["t" + k] || "audio/webm").split(";")[0];
@@ -171,34 +163,14 @@ function saveRecordings(w, p) {
   }
   if (!files.length) return page("Nichts gesendet", "Mach zuerst eine Aufnahme.");
   const what = files.length === 1 ? "1 Aufnahme" : files.length + " Aufnahmen";
-  if (!w.mine) {
-    if (KEEP_COPY) copyRow(w, what, "", labels.join("\n"));
-    email(w, what, "\n" + labels.join("\n"), files);
-    return thanks(w);
-  }
-  if (DELETE_RECORDINGS) { try { startCleaning(); } catch (err) { console.error(err); } }
-  const box = folder("Aufnahmen", w.cls).createFolder(fileName([w.name, w.title, stamp].join(", ")));
-  files.forEach(f => box.createFile(f));
-  const sh = sheet("Sprechen", ["Datum", "Name", "Klasse", "Schulkonto", "Thema", "Stufe", "Aufnahmen", "Anhören", "Aufgaben", "Kommentar"], 9);
-  add(sh, [new Date(), w.name, w.cls, w.account, w.title, w.level, files.length, "", labels.join("\n"), ""],
-    (sh, row) => sh.getRange(row, 8).setRichTextValue(SpreadsheetApp.newRichTextValue().setText("Aufnahmen öffnen").setLinkUrl(box.getUrl()).build()));
-  if (SEND_ME_EMAILS) { try { email(w, what, "\nAnhören: " + box.getUrl() + "\n\n" + labels.join("\n"), []); } catch (err) { console.error(err); } }
+  if (!w.mine) { if (KEEP_COPY) copyRow(w, what, "", labels.join("\n")); }
+  else add(sheet("Sprechen", ["Datum", "Name", "Klasse", "Schulkonto", "Thema", "Stufe", "Aufnahmen", "Aufgaben", "Kommentar"], 8), [new Date(), w.name, w.cls, w.account, w.title, w.level, files.length, labels.join("\n"), ""]);
+  // The recordings are only in this email, so the student must hear about it if it fails.
+  email(w, what, labels.join("\n"), "", files);
   return thanks(w);
 }
 
-// Runs early on the 1st of every month and does something only on 1 July.
-function startCleaning() {
-  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "deleteRecordings")) ScriptApp.newTrigger("deleteRecordings").timeBased().onMonthDay(1).atHour(6).create();
-}
-function deleteRecordings() {
-  if (!DELETE_RECORDINGS || new Date().getMonth() !== 6) return;   // 6 = July
-  const id = PropertiesService.getScriptProperties().getProperty("folder Aufnahmen");
-  if (!id) return;
-  const all = DriveApp.getFolderById(id).getFolders();
-  while (all.hasNext()) all.next().setTrashed(true);
-}
-
-/* ---------- Sheet, Drive, email ---------- */
+/* ---------- Sheet and email ---------- */
 
 // One at a time: a whole class may press "senden" in the same minute.
 function locked(f) {
@@ -219,11 +191,10 @@ function sheet(name, head, wide) {
   });
 }
 // The ' in front stops the Sheet from reading a student's text as a formula.
-function add(sh, row, then) {
+function add(sh, row) {
   locked(() => {
     sh.appendRow(row.map(x => typeof x === "string" && /^[=+\-@]/.test(x) ? "'" + x : x));
     sh.getRange(sh.getLastRow(), 1, 1, row.length).setWrap(true).setVerticalAlignment("top");
-    if (then) then(sh, sh.getLastRow());
     SpreadsheetApp.flush();
   });
 }
@@ -239,24 +210,17 @@ function overview(part, col) {
   sh.getRange("A1").setFormula("=QUERY('Punkte " + part.name + "'!A:" + col + ", \"select C, B, count(E), avg(" + col + "), max(" + col + ") where B is not null group by C, B order by C, B label C 'Klasse', B 'Name', count(E) 'Gesendet', avg(" + col + ") 'Durchschnitt %', max(" + col + ") 'Bestes %'\", 1)");
   sh.getRange("A1:E1").setFontWeight("bold");
 }
-// "Wir üben Deutsch – Arbeiten" and "Wir üben Deutsch – Aufnahmen", each with one folder per class.
-function folder(kind, cls) {
-  return locked(() => {
-    const props = PropertiesService.getScriptProperties(), key = "folder " + kind;
-    let top = null;
-    try { const id = props.getProperty(key); if (id) { top = DriveApp.getFolderById(id); if (top.isTrashed()) top = null; } } catch (err) { top = null; }
-    if (!top) { top = DriveApp.createFolder(SITE + " – " + kind); props.setProperty(key, top.getId()); }
-    const name = fileName(cls), it = top.getFoldersByName(name);
-    return it.hasNext() ? it.next() : top.createFolder(name);
-  });
+function email(w, what, text, html, files) {
+  const lines = ["Name: " + w.name, "Klasse: " + w.cls].concat(w.account ? ["Schulkonto: " + w.account] : [], ["Thema: " + w.title + " (" + w.level + ")", "Gesendet: " + what, "", text]);
+  const mail = {
+    to: w.to, name: SITE + " – " + w.name, attachments: files, body: lines.join("\n"),
+    subject: "[" + SITE + " – " + w.part.name + "] " + [w.name, w.cls, w.title + " " + w.level, what].join(", ")
+  };
+  if (html) mail.htmlBody = html;
+  if (w.account) mail.replyTo = w.account;
+  MailApp.sendEmail(mail);
 }
-function email(w, what, text, files) {
-  MailApp.sendEmail({
-    to: w.to, name: SITE + " – " + w.name, replyTo: w.account || undefined, attachments: files,
-    subject: "[" + SITE + " – " + w.part.name + "] " + [w.name, w.cls, w.title + " " + w.level, what].join(", "),
-    body: "Name: " + w.name + "\nKlasse: " + w.cls + (w.account ? "\nSchulkonto: " + w.account : "") + "\nThema: " + w.title + " (" + w.level + ")\nGesendet: " + what + "\n" + text
-  });
-}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fileName = s => String(s).replace(/[\\/:*?"<>|]/g, "-").trim();
 const countWords = t => (t.match(/[\p{L}\p{N}'’-]+/gu) || []).length;
 const now = f => Utilities.formatDate(new Date(), Session.getScriptTimeZone(), f);
@@ -270,16 +234,6 @@ function doGet() {
   return page("Du bist angemeldet", "Geh zurück zu „Wir üben Deutsch“ und klick noch einmal auf „senden“. Deine Arbeit ist noch da.");
 }
 function page(title, text) {
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   return HtmlService.createHtmlOutput('<div style="font-family:Arial,sans-serif;max-width:520px;margin:60px auto;padding:24px;text-align:center"><h1 style="color:#2346c4">' + esc(title) + '</h1><p style="font-size:18px">' + esc(text) + "</p></div>")
     .setTitle(title).addMetaTag("viewport", "width=device-width, initial-scale=1");
-}
-
-/* ---------- TEST: choose "test" at the top of the editor and click Run ----------
-   Google asks for permission the first time. Then you get two sample emails, and the Sheet gets sample rows, which you can delete. */
-function test() {
-  const who = { code: MY_CODE, name: "Test Schüler", cls: "8.A", level: "A1" };
-  doPost({ parameter: Object.assign({ site: "lesen", kind: "work", title: "Meine Familie", text: "Das ist ein Test.\nIch habe einen Bruder.", scores: '[["Fragen",1,2]]',
-    detail: '{"parts":[["Fragen",[["Wie heißt der Hund?","Bruno","Bruno",true],["Wie alt ist Lotte?","zwölf","dreizehn",false]]]]}' }, who) });
-  doPost({ parameter: Object.assign({ site: "hoeren", kind: "results", title: "Mein Zimmer", scores: '[["Quiz",4,5],["Diktat",30,40]]', detail: "{}" }, who) });
 }
