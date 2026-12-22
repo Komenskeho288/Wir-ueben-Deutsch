@@ -19,7 +19,8 @@ Students choose one or more levels, topics if they like, an exercise and how man
 
 How typed answers are checked:
 - The article is not needed. If a student types a wrong one, the page says so.
-- A noun without its capital letter is "Fast richtig!". The student corrects it and keeps the point.
+- A missing capital letter (rucksack, deutschland, guten morgen) is "Fast richtig!". The student corrects it and keeps the point. The first letter of a whole sentence or greeting does not matter.
+- If two words have the same translation, both are accepted. A hint in brackets keeps them apart: `right (not wrong)`, `right (not left)`.
 - `ä`, `ö`, `ü` and `ß` count. There are buttons for them. `ae`, `oe`, `ue` and `ss` are accepted, with a note.
 
 ## Changing the words
@@ -42,7 +43,9 @@ Czech is in `words.js`. The others are in `Vocabulary/lang`, one file each: Engl
 A word with no line is left out when that language is chosen, so add new words to these files too. While a file says `draft: true`, the site says the translations are still being checked. Change it to `draft: false` when a speaker of the language has checked it.
 
 ## Wrong spellings that are real words
-The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `Vocabulary/realwords.js`.
+The page makes the wrong spellings itself. If you ever see a real German word used as a "wrong" one, add it to `REAL_WORDS` in `Vocabulary/realwords.js`.
+
+The same file has `ALSO_RIGHT`: other correct forms that students may type, such as `Konten = Kontos`.
 
 ## Publishing (once)
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/

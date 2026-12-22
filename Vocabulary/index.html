@@ -236,13 +236,24 @@ const clean = s => String(s).normalize("NFC").replace(/[‘’‛′`´]/g, "'")
   .replace(/\s*[-‐‑–]\s*/g, "-").replace(/\s+/g, " ").trim();
 const low = s => clean(s).toLowerCase();
 const spellOut = s => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+/* Is a capital letter missing? The first letter of a whole sentence ("Guten Morgen!") does not matter. */
+const missingCapital = (typed, base) => {
+  const want = spellOut(clean(base)), got = spellOut(typed);
+  return [...want].some((c, i) => c !== c.toLowerCase() && got[i] !== c && !(i === 0 && /[.!?]$/.test(base)));
+};
 const noDots = s => s.replace(/[äÄ]/g, "a").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u").replace(/ß/g, "s");
 /* Translations can be in any alphabet (Latin, Cyrillic...): this keeps all letters, drops accents and brackets. */
 const normT = s => String(s).replace(/\(.*?\)/g, " ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
   .replace(/[^\p{L}\p{N}'\s-]/gu, " ").replace(/\s+/g, " ").trim();
-const parts = w => w.tr.replace(/\(.*?\)/g, " ").split(",").map(normT).filter(Boolean);
-/* Two words with a shared translation: never one as a wrong answer for the other, and both are fine when typing. */
+/* For meanings the accents stay: plakat (to cry) and plakát (a poster) are different words. */
+const tidyT = s => s.replace(/[^\p{L}\p{N}'()\s-]/gu, " ").replace(/\s+/g, " ").trim();
+const meanings = w => w.tr.normalize("NFC").toLowerCase().split(/,(?![^(]*\))/).map(tidyT).filter(Boolean);
+const noHint = s => s.replace(/\(.*?\)/g, " ").replace(/\s+/g, " ").trim();
+const parts = w => meanings(w).map(noHint).filter(Boolean);
+/* Two words with a shared translation: never one as a wrong answer for the other. */
 const sameMeaning = (a, b) => { const p = parts(a); return parts(b).some(x => p.includes(x)); };
+/* When typing, the other word is fine too, but not if the hint in brackets says something else: right (not wrong), right (not left). */
+const fitsToo = (x, asked) => meanings(asked).some(m => m.includes("(") ? meanings(x).includes(m) : parts(x).includes(m));
 
 /* ---------- Translation language ----------
    Czech is in words.js. The other languages are in lang/xx.js, one file per language.
@@ -287,14 +298,20 @@ const SWAPS = [
   [2, /(?<=[aeiouäöü])s(?=[aeiouäöü])/g, "z"], [2, /(?<![a-zäöü])z/g, "s"], [3, /(?<![a-zäöü])k/g, "c"], [3, /o(?!i)/g, "u"], [2, /(?<=[^aeiouäöü])e(?=[lnr][^aeiouäöü])/g, "ä"],
   [3, /(?<=[^aeiouäöü])u(?=[^aeiouäöü])/g, "ü"], [3, /(?<=[^aeiouäöü])o(?=[^aeiouäöü])/g, "ö"], [3, /t(?![a-zäöü])/g, "d"]
 ];
+/* Other correct forms (ALSO_RIGHT in realwords.js): fine when typing, never used as a wrong spelling. */
+const ALSO = {};
+(typeof ALSO_RIGHT === "undefined" ? "" : ALSO_RIGHT).split("\n").forEach(l => { const [a, b] = l.split("="); if (b) ALSO[low(a)] = b.split(",").map(s => s.trim()); });
+const alsoRight = base => ALSO[low(base)] || [];
 const REAL = new Set((typeof REAL_WORDS === "undefined" ? "" : REAL_WORDS).split(/\s+/).filter(Boolean));
 function misspellings(base) {
   const w = base.toLowerCase(), found = new Map();
-  const recap = s => { let r = s; base.split("-").forEach((p, i) => { if (/^[A-ZÄÖÜ]/.test(p)) r = r.split("-").map((q, j) => i === j && q ? q[0].toUpperCase() + q.slice(1) : q).join("-"); }); return r; };
+  const caps = base.split(/(?<=[\s-])/).map(p => /^[A-ZÄÖÜ]/.test(p));                              // which parts start with a capital letter
+  const recap = s => s.split(/(?<=[\s-])/).map((p, i) => caps[i] ? p[0].toUpperCase() + p.slice(1) : p).join("");
+  const words = base.split(" "), also = alsoRight(base).map(low);
   const add = (s, score) => {
     if (!s || s === w || /([a-zäöü])\1\1/.test(s) || spellOut(s) === spellOut(w)) return;       // Fueller, Strasse: accepted elsewhere, so not "wrong"
     const r = recap(s);
-    if (REAL.has(r)) return;                                                                       // a real German word is not a spelling mistake
+    if (also.includes(low(r)) || r.split(" ").some((p, i) => p !== words[i] && REAL.has(p.replace(/[!?.]$/, "")))) return;                                                                       // a real German word is not a spelling mistake
     if (!found.has(r) || found.get(r) > score) found.set(r, score);
   };
   SWAPS.forEach(([score, re, to]) => {
@@ -306,6 +323,9 @@ function misspellings(base) {
     else if ("flmnprst".includes(c) && "aeiouäöü".includes(prev) && !"aeiouäöü".includes(w[i - 2] || "a") && /[aeiouäöü]/.test(w[i + 1] || "")) add(w.slice(0, i) + c + w.slice(i), 1);   // two instead of one
     if (i > 1 && i < w.length - 1 && /[a-zäöü]/.test(c) && /[a-zäöü]/.test(prev) && c !== prev) add(w.slice(0, i - 1) + c + prev + w.slice(i + 1), 4);
   }
+  // For short words with few typical mistakes: a silent h too many (Lahmpe), a double letter at the end (gutt).
+  for (const m of w.matchAll(/(?<![aeiouäöü])[aeiouäöü](?![aeiouäöüh])/g)) add(w.slice(0, m.index + 1) + "h" + w.slice(m.index + 1), 5);
+  for (const m of w.matchAll(/(?<=[^aeiouäöü][aeiouäöü])[flmnprst](?![a-zäöüß])/g)) add(w.slice(0, m.index + 1) + m[0] + w.slice(m.index + 1), 5);
   return [...found];
 }
 function wrongSpellings(w, n) {
@@ -631,15 +651,17 @@ function typeCard(w, head, goal, synonyms = []) {
     const got = clean(inp.value);
     if (!got || run.answered) { inp.focus(); return; }
     const m = got.match(/^(der|die|das)\s+(.+)$/i);
-    for (const g of [goal, ...synonyms]) {
+    const forms = g => [g, ...alsoRight(g.base).map(base => ({ art: g.art, base: base + (/[.!?]$/.exec(g.base) || ""), also: true }))];
+    for (const g of [...forms(goal), ...synonyms.flatMap(forms)]) {
       const art = g.art && m ? m[1].toLowerCase() : "";
       const typed = (art ? m[2] : got).replace(/^sich /i, ""), want = clean(g.base).replace(/^sich /i, "");
       if (spellOut(typed).toLowerCase() !== spellOut(want).toLowerCase()) continue;
       if (art && art !== g.art) { run.firstTry = false; return almost("Der Artikel ist falsch."); }
       if (g.art && spellOut(typed) !== spellOut(want)) return almost(typed[0] === typed[0].toLowerCase() ? "Nomen schreibt man groß." : "Achte auf große und kleine Buchstaben.");
+      if (!g.art && missingCapital(typed, g.base.replace(/^sich /i, ""))) return almost("Achte auf große und kleine Buchstaben.");
       const notes = [];
-      if (typed.toLowerCase() !== want.toLowerCase()) notes.push(`Besser mit ä, ö, ü, ß: <b>${esc(g.base)}</b>.`);
-      if (g !== goal) notes.push(`Auch richtig! Wir suchen: <b>${esc(w.head)}</b>.`);
+      if (typed.toLowerCase() !== want.toLowerCase()) notes.push(`Besser mit ä, ö, ü, ß: <b>${esc(g.base)}</b>${/[.!?]$/.test(g.base) ? "" : "."}`);
+      if (g.also) notes.push("Das ist auch richtig."); else if (g !== goal) notes.push(`Auch richtig! Wir suchen: <b>${esc(w.head)}</b>.`);
       inp.classList.remove("no", "near"); inp.classList.add("ok");
       const first = run.firstTry;
       mark(first);
@@ -655,7 +677,7 @@ function typeCard(w, head, goal, synonyms = []) {
   }
 }
 function qType(w) {
-  typeCard(w, ask("Schreib das Wort auf Deutsch.", tr(w)), w, ALL.filter(x => x !== w && x.tr && sameMeaning(x, w)));
+  typeCard(w, ask("Schreib das Wort auf Deutsch.", tr(w)), w, ALL.filter(x => x !== w && x.tr && fitsToo(x, w)));
 }
 function qPlural(w) {
   typeCard(w, ask("Schreib den Plural.", esc(w.head), tr(w)), { art: "die", base: w.plural });
