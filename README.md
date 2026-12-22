@@ -9,6 +9,7 @@ A German practice site for levels A0, A1 and A2. It is made of plain files, so i
 - `Listening` – the Hören part
 - `Reading` – the Lesen part (the texts are in `Reading/lessons.js`)
 - `Grammar` – the Grammatik part
+- `Playtime` – the Spiele part
 
 ## Wortschatz: the exercises
 Students choose one or more levels, topics if they like, an exercise and how many words. Each exercise has "Probier mal": three examples without points.
@@ -84,6 +85,24 @@ Add a file such as `Grammar/lang/en.js`, with the German sentence first:
     `;
 
 Then add `{ code: "en", own: "English" }` to `LANGS` in `Grammar/app.js`. The language menu appears by itself. A sentence that is not in the file stays in Czech.
+
+## Spiele: the games
+Students choose one or more levels, then a game. Three of the games can also use just one topic.
+
+- **Paare finden** – turn over cards and find the word and its picture (or a short German clue).
+- **Wer oder was bin ich?** – riddles. Students answer aloud, choose from four pictures, or show the answer.
+- **Pusteblume** – guess a word letter by letter. Each wrong letter blows a seed away.
+- **Buchstabieren** – the device's German voice says letters, numbers or a spelled word; students type.
+- **der, die, das** – choose articles for 60 seconds. The record stays on that device only.
+- **Dreh die Karte um!** – funny questions to answer aloud, with an example answer on the back.
+
+The words come from `Vocabulary/words.js`. To change the rest, edit these files in `Playtime`:
+
+- `clues.js` – the picture or German clue for a word: `Hund = 🐶`, `Lohn = Das Geld für deine Arbeit.` A word without a line is left out of Paare finden and Pusteblume.
+- `riddles.js` – the riddles for each level.
+- `cards.js` – the question cards for each level.
+
+Pictures are drawn from `Playtime/img`, so they look the same on every device. An emoji that is not used yet needs its drawing there, from [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
 
 ## Publishing (once)
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. The site appears at https://komenskeho288.github.io/Wir-ueben-Deutsch/

@@ -6,7 +6,8 @@
     { name: "Wortschatz", folder: "Vocabulary" },
     { name: "Hören", folder: "Listening" },
     { name: "Lesen", folder: "Reading" },
-    { name: "Grammatik", folder: "Grammar" }
+    { name: "Grammatik", folder: "Grammar" },
+    { name: "Spiele", folder: "Playtime" }
   ];
   const root = document.currentScript.src.replace(/tabs\.js.*$/, "");
   const css = document.createElement("style");
