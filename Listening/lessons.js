@@ -32,20 +32,20 @@ const LESSONS = [
   title: "Tiere",
   level: "A0",
   grammar: ["haben", "ich mag", "ein, eine"],
-  intro: "Mila mag Tiere.",
+  intro: "Lotte mag Tiere.",
   speaker: "w",
-  text: `Hallo! Ich bin Mila. Ich habe eine Katze. Sie heißt Mimi. Mimi ist drei Jahre alt. Sie ist schwarz.
+  text: `Hallo! Ich bin Lotte. Ich habe eine Katze. Sie heißt Mimi. Mimi ist drei Jahre alt. Sie ist schwarz.
 
 Mein Bruder hat ein Kaninchen. Es heißt Bodo. Es ist klein und weiß.
 
 Ich mag Tiere. Mein Lieblingstier ist der Hund. Aber Papa mag Hunde nicht!`,
   questions: [
-    { q: "Was hat Mila?", options: ["*🐈 = eine Katze", "🐕 = einen Hund", "🐎 = ein Pferd"] },
+    { q: "Was hat Lotte?", options: ["*🐈 = eine Katze", "🐕 = einen Hund", "🐎 = ein Pferd"] },
     { q: "Wie alt ist Mimi?", options: ["2", "*3", "8"] },
     { q: "Welche Farbe hat Mimi?", options: ["*⬛ = schwarz", "⬜ = weiß", "🟫 = braun"] },
     { q: "Was hat der Bruder?", options: ["🐹 = einen Hamster", "🐟 = einen Fisch", "*🐇 = ein Kaninchen"] },
     { q: "Wie ist Bodo?", options: ["groß und weiß", "*klein und weiß", "klein und schwarz"] },
-    { q: "Was ist Milas Lieblingstier?", options: ["🐈 = die Katze", "*🐕 = der Hund", "🐇 = das Kaninchen"] }
+    { q: "Was ist Lottes Lieblingstier?", options: ["🐈 = die Katze", "*🐕 = der Hund", "🐇 = das Kaninchen"] }
   ],
   finish: [
     "Ich habe | eine Katze.",
@@ -110,7 +110,7 @@ Am ersten Tag sind wir zu Fuß durch die Stadt gegangen. Wir haben den Stephansd
 
 Dann wollten wir zum Riesenrad fahren. Wir sind in die U-Bahn eingestiegen. Levi und ich haben aber nur auf das Handy geschaut. Plötzlich waren die anderen weg! Sie sind ausgestiegen, und wir sind weitergefahren. Das war mir sehr peinlich.
 
-Zum Glück hat Levi unsere Lehrerin angerufen. Sie hat gesagt, dass wir an der nächsten Station warten sollen. Zehn Minuten später ist sie gekommen. Sie war nicht böse. Aber wir mussten unsere Handys in den Rucksack stecken.
+Zum Glück hat Levi unsere Lehrerin angerufen. Sie hat gesagt, dass wir an der nächsten Station warten sollen. Zehn Minuten später ist sie gekommen. Sie war nicht böse. Aber wir mussten unsere Handys in die Tasche stecken.
 
 Am Abend sind wir endlich mit dem Riesenrad gefahren. Die Aussicht war toll. Danach haben wir Kuchen gegessen. Wien hat mir super gefallen. Und in der U-Bahn passe ich jetzt immer gut auf!`,
   questions: [
