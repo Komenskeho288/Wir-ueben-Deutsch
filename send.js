@@ -22,7 +22,7 @@ const SEND = (function () {
     .send-fields label { display: grid; gap: 4px; flex: 1 1 150px; font-size: 0.9rem; color: var(--muted); }
     .send-fields label:first-child { flex: 2 1 240px; }
     .send-fields input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 1rem; }
-    .send-fields input[readonly] { background: var(--accent-soft); color: var(--muted); cursor: not-allowed; }
+    .send-fields input[readonly] { background: var(--line); color: var(--muted); cursor: not-allowed; }
     .send-form p { margin: 10px 0; }
     .send-form .btn:disabled { opacity: 0.55; cursor: default; }
     .send-form .bad { color: var(--bad); }

@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@300;400;500;600;800&display=swap">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; background: #f4f7fb; color: #14213d; font: 17px/1.5 "Lexend", "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; background: #f7f6f3; color: #1a1a1a; font: 17px/1.5 "Lexend", "Segoe UI", system-ui, sans-serif; }
 main { max-width: 980px; margin: 0 auto; padding: 24px 16px 36px; text-align: center; }
 h1 { margin: 0; font: 800 clamp(2rem, 7vw, 2.6rem)/1.1 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; }
-.lead { margin: 8px 0 18px; color: #44536b; }
+.lead { margin: 8px 0 18px; color: #55514a; }
 .puzzle { display: block; width: min(560px, 100%); margin: 0 auto; overflow: visible; filter: drop-shadow(0 6px 14px rgba(20, 40, 70, .18)); }
 .piece path { stroke: #fff; stroke-width: 5; }
 .piece text { fill: #fff; font-weight: 800; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.piece.light text { fill: #1a1a1a; }
 .piece .soon { font-size: 13px; font-weight: 600; }
 .piece { outline: none; animation: fly-in .7s cubic-bezier(.2, .8, .3, 1.2) both; }
 .piece path { transition: filter .15s; }
@@ -28,9 +29,9 @@ h1 { margin: 0; font: 800 clamp(2rem, 7vw, 2.6rem)/1.1 "Bricolage Grotesque", "S
 .left { --x: -60px; --y: 40px; animation-delay: .24s; }
 .middle { animation-delay: .45s; }
 @media (prefers-reduced-motion: reduce) { .piece { animation: none; } }
-#hint { min-height: 3em; max-width: 520px; margin: 18px auto 0; color: #44536b; }
-#hint b { color: #14213d; }
-.made { margin: 20px 0 0; font-size: 14px; color: #5a687c; }
+#hint { min-height: 3em; max-width: 520px; margin: 18px auto 0; color: #55514a; }
+#hint b { color: #1a1a1a; }
+.made { margin: 20px 0 0; font-size: 14px; color: #5f5b54; }
 </style>
 <script src="tabs.js"></script>
 </head>
@@ -39,15 +40,21 @@ h1 { margin: 0; font: 800 clamp(2rem, 7vw, 2.6rem)/1.1 "Bricolage Grotesque", "S
   <h1>Wir üben Deutsch</h1>
   <p class="lead">Fünf Teile, eine Sprache. Was übst du heute? Stufen A0, A1 und A2.</p>
   <!-- The five places of the puzzle. The script below mixes the parts of the site on every visit.
+       Together the five pieces are the German flag, so the colours stay where they are and only the names move.
        A part without href shows "kommt bald". When it is ready, add its href, like the others. -->
   <svg class="puzzle" viewBox="0 0 400 400" role="group" aria-label="Puzzle mit fünf Teilen">
-    <defs><clipPath id="corners"><rect width="400" height="400" rx="26"/></clipPath></defs>
+    <defs>
+      <linearGradient id="flag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="400">
+        <stop offset=".3333" stop-color="#1a1a1a"/><stop offset=".3333" stop-color="#dd0000"/><stop offset=".6667" stop-color="#dd0000"/><stop offset=".6667" stop-color="#ffce00"/>
+      </linearGradient>
+      <clipPath id="corners"><rect width="400" height="400" rx="26"/></clipPath>
+    </defs>
     <g clip-path="url(#corners)">
-      <a class="piece top" href="Listening/index.html"><path fill="#1e88ff" d="M-10 -10L290 -10L290 47L299.3 47A15 15 0 1 1 299.3 63L290 63L290 110L208 110L208 100.7A15 15 0 1 0 192 100.7L192 110L63 110L63 100.7A15 15 0 1 0 47 100.7L47 110L-10 110Z"/><text x="130" y="48" font-size="24" data-width="240">Hören</text></a>
-      <a class="piece right" href="Reading/index.html"><path fill="#ff8c1a" d="M290 -10L410 -10L410 290L353 290L353 299.3A15 15 0 1 1 337 299.3L337 290L290 290L290 208L299.3 208A15 15 0 1 0 299.3 192L290 192L290 63L299.3 63A15 15 0 1 0 299.3 47L290 47Z"/><text x="345" y="145" font-size="21" data-width="92">Lesen</text></a>
-      <a class="piece bottom" href="Vocabulary/index.html"><path fill="#16b85a" d="M110 290L192 290L192 299.3A15 15 0 1 0 208 299.3L208 290L337 290L337 299.3A15 15 0 1 0 353 299.3L353 290L410 290L410 410L110 410L110 353L100.7 353A15 15 0 1 1 100.7 337L110 337Z"/><text x="255" y="354" font-size="24" data-width="240">Wortschatz</text></a>
-      <a class="piece left" href="Speaking/index.html"><path fill="#ff3d68" d="M-10 110L47 110L47 100.7A15 15 0 1 1 63 100.7L63 110L110 110L110 192L100.7 192A15 15 0 1 0 100.7 208L110 208L110 337L100.7 337A15 15 0 1 0 100.7 353L110 353L110 410L-10 410Z"/><text x="55" y="255" font-size="21" data-width="92">Sprechen</text></a>
-      <a class="piece middle" href="Grammar/index.html"><path fill="#7a35e8" d="M110 110L192 110L192 100.7A15 15 0 1 1 208 100.7L208 110L290 110L290 192L299.3 192A15 15 0 1 1 299.3 208L290 208L290 290L208 290L208 299.3A15 15 0 1 1 192 299.3L192 290L110 290L110 208L100.7 208A15 15 0 1 1 100.7 192L110 192Z"/><text x="200" y="200" font-size="28" data-width="150">Grammatik</text></a>
+      <a class="piece top" href="Listening/index.html"><path fill="url(#flag)" d="M-10 -10L290 -10L290 47L299.3 47A15 15 0 1 1 299.3 63L290 63L290 110L208 110L208 100.7A15 15 0 1 0 192 100.7L192 110L63 110L63 100.7A15 15 0 1 0 47 100.7L47 110L-10 110Z"/><text x="130" y="48" font-size="24" data-width="240">Hören</text></a>
+      <a class="piece right" href="Reading/index.html"><path fill="url(#flag)" d="M290 -10L410 -10L410 290L353 290L353 299.3A15 15 0 1 1 337 299.3L337 290L290 290L290 208L299.3 208A15 15 0 1 0 299.3 192L290 192L290 63L299.3 63A15 15 0 1 0 299.3 47L290 47Z"/><text x="345" y="163" font-size="21" data-width="92">Lesen</text></a>
+      <a class="piece bottom light" href="Vocabulary/index.html"><path fill="url(#flag)" d="M110 290L192 290L192 299.3A15 15 0 1 0 208 299.3L208 290L337 290L337 299.3A15 15 0 1 0 353 299.3L353 290L410 290L410 410L110 410L110 353L100.7 353A15 15 0 1 1 100.7 337L110 337Z"/><text x="255" y="354" font-size="24" data-width="240">Wortschatz</text></a>
+      <a class="piece left" href="Speaking/index.html"><path fill="url(#flag)" d="M-10 110L47 110L47 100.7A15 15 0 1 1 63 100.7L63 110L110 110L110 192L100.7 192A15 15 0 1 0 100.7 208L110 208L110 337L100.7 337A15 15 0 1 0 100.7 353L110 353L110 410L-10 410Z"/><text x="55" y="163" font-size="21" data-width="92">Sprechen</text></a>
+      <a class="piece middle" href="Grammar/index.html"><path fill="url(#flag)" d="M110 110L192 110L192 100.7A15 15 0 1 1 208 100.7L208 110L290 110L290 192L299.3 192A15 15 0 1 1 299.3 208L290 208L290 290L208 290L208 299.3A15 15 0 1 1 192 299.3L192 290L110 290L110 208L100.7 208A15 15 0 1 1 100.7 192L110 192Z"/><text x="200" y="200" font-size="28" data-width="150">Grammatik</text></a>
     </g>
   </svg>
   <p id="hint">Tippe auf ein Teil.</p>
@@ -65,8 +72,7 @@ const pieces = [...document.querySelectorAll(".piece")];
 const hint = document.getElementById("hint");
 const parts = pieces.map(p => ({
   name: p.querySelector("text").textContent,
-  href: p.getAttribute("href"),
-  colour: p.querySelector("path").getAttribute("fill")
+  href: p.getAttribute("href")
 }));
 pieces.forEach(p => { p.querySelector("text").dataset.size = p.querySelector("text").getAttribute("font-size"); });
 
@@ -97,7 +103,6 @@ function shuffle() {
   pieces.forEach((p, i) => {
     const part = order[i], text = p.querySelector("text");
     p.dataset.name = part.name;
-    p.querySelector("path").setAttribute("fill", part.colour);
     text.textContent = part.name;
     p.querySelector(".soon")?.remove();
     if (part.href) {
