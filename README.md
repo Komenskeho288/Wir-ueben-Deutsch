@@ -3,6 +3,7 @@
 A German practice site for levels A0, A1 and A2. It is made of plain files, so it works on GitHub Pages without any other service. Students' work stays on their device, unless they send it to their teacher themselves (see `SEND-TO-TEACHER.md`).
 
 - `index.html` – the start page: a puzzle with five parts that changes places on every visit. To open a part that says "kommt bald", add its `href` in this file. Spiele is only in the bar at the top
+- Colours: every page is black, red (`#dd0000`) and gold (`#ffce00`). Buttons are black and what is chosen is pale gold. Green, red and yellow inside the exercises still mean right, wrong and almost right
 - `tabs.js` – the bar at the top and the Erasmus+ note at the bottom of every page
 - `eu-logo-cs.jpg` – the EU logo in that note
 - `send.js`, `teachers.js`, `send-to-teacher` – the step "Senden", where students send their work to their teacher. It is switched on. It would be off if the list in `teachers.js` were empty. See `SEND-TO-TEACHER.md`
